@@ -1,57 +1,35 @@
-# WhatsOn
+# WhatsOn — Assessment Submissions
 
-Two static pages from the WhatsOn HTML artifacts. The visual design is unchanged. Behaviour that was only in memory now validates input and saves to a **mock database in this browser** (`localStorage`). No API keys, no server, and no live AI model.
+Self-contained submission projects organised into two separate folders.
 
-## Live demo (GitHub Pages)
+| Folder | Project | Live GitHub Pages demo | Documentation |
+| --- | --- | --- | --- |
+| [`Task-01-Development/`](./Task-01-Development) | AI-Powered Business Enquiry Management System (customer enquiry form, mock database, admin dashboard, search/filters, status updates, editable AI reply drafting) | https://protitiprachi.github.io/whatsON/Task-01-Development/ | [README](./Task-01-Development/README.md) |
+| [`Task-02-Technology-Business/`](./Task-02-Technology-Business) | AI Automation Service Landing Page — UK AI automation marketing page with validated lead capture and mock Sheets/CRM storage | https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/ | [README](./Task-02-Technology-Business/README.md) |
 
-- Repository: https://github.com/ProtitiPrachi/whatsON
-- Landing page: https://protitiprachi.github.io/whatsON/
-- Enquiry dashboard: https://protitiprachi.github.io/whatsON/enquiry/
-
-The two pages link to each other (`enquiry/` from the landing page's demo panel and footer, and **← Landing page** from the dashboard header).
-
-## Deployment
-
-GitHub Pages deploys automatically from the `main` branch using GitHub Actions (`.github/workflows/pages.yml`). Pages source is set to **GitHub Actions** (`build_type: workflow`). Every push to `main` publishes the static files (`index.html`, `enquiry/index.html`, `.nojekyll`).
-
-The original unedited HTML artifact drafts (`whatson-ai-automation-landing-page3.html` and `whatson-enquiry-studio1.html`) are excluded via `.gitignore` so only the finished pages are tracked and published.
-
-| Page | File | What it does |
-| --- | --- | --- |
-| Landing page | `index.html` | UK AI automation marketing page. Contact form checks name, email, company, and message, then stores the lead locally and lists it in the mock Sheets/CRM table. |
-| Enquiry dashboard | `enquiry/index.html` | Search, status filter, service filter, new enquiry form, status changes, mock reply generate / edit / save / approve. |
+The root [`index.html`](./index.html) is a small landing hub linking to both projects, so https://protitiprachi.github.io/whatsON/ works as an entry point.
 
 ## Run locally
 
-Open the files directly, or from this folder:
+From this repository root:
 
 ```bash
 python -m http.server 4173
 ```
 
-- Landing: http://127.0.0.1:4173/
-- Enquiry dashboard: http://127.0.0.1:4173/enquiry/
+Then open:
 
-## Mock data
+- Hub page: http://127.0.0.1:4173/
+- Task 01 app: http://127.0.0.1:4173/Task-01-Development/ (or open `Task-01-Development/index.html` directly)
+- Task 02 landing page: http://127.0.0.1:4173/Task-02-Technology-Business/ (or open `Task-02-Technology-Business/index.html` directly)
 
-Both pages label the demo in the interface.
+## Data, privacy and configuration
 
-- Landing leads use `localStorage` key `whatson_mock_leads_v1`. New rows are marked **Mock stored**. Sample rows are marked **Sample record**. Export CSV and the webhook panel are simulated. Nothing is posted anywhere.
-- Dashboard enquiries use `localStorage` key `whatson_mock_enquiries_v1`. The twelve opening records are synthetic. Generate AI Reply fills a **template**, not a model response. Approve & Complete does not send email.
+- No backend, API keys or paid services are required.
+- All behaviour uses **clearly labelled mock storage in browser `localStorage`** and synthetic `.example` customer records.
+- Nothing is sent to an external server; **Approve & Complete** does not send real email.
+- Setup steps, screenshots, AI tools and prompts, test cases and known limitations are documented inside each folder's README.
 
-Clear the demo from the landing page with **Reset demo data**. Clear the dashboard by removing `whatson_mock_enquiries_v1` in the browser's site data.
+## Deployment (GitHub Pages)
 
-## Known limitations
-
-- Storage is per browser and per origin. A lead saved on the landing page does not appear in the enquiry dashboard, and nothing syncs between devices.
-- If the browser blocks `localStorage`, the page says so and does not pretend the record was saved.
-- Reply text is a fixed template (executive, concise, or technical) plus the optional note. There is no model and no API key.
-- Approving a reply only marks that row Completed in the mock store.
-- The enquiry page loads Tailwind from Google's public CDN. Offline, that page loses utility styling. The landing page CSS is in the file.
-- GitHub Pages serves the files as-is. There is no backend to add later without replacing the mock store.
-
-## SEO
-
-The landing page keeps its original title, description, Open Graph tags, JSON-LD, and headings:
-
-`WhatsOn | AI Automation Services for UK Businesses`
+Deployment uses GitHub Actions via `.github/workflows/pages.yml` on every push to `main`. GitHub Pages source is set to **GitHub Actions** (`build_type: workflow`), serving the repository files as static assets (`.nojekyll` included). Each folder is deployed intact, so relative links between the two apps and their screenshot images work on both GitHub Pages and local servers.

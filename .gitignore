@@ -8,3 +8,7 @@ whatson-enquiry-studio1.html
 # Employer assessment brief PDFs (private, do not publish)
 WhatsOn_Task_01.pdf
 WhatsOn_Task_02.pdf
+
+# Tooling / runtime artefacts
+node_modules/
+__pycache__/

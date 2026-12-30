@@ -102,10 +102,10 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
           <a
-            href="../"
+            href="../Task-02-Technology-Business/index.html"
             class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 transition-colors"
           >
-            &larr; Landing page
+            &larr; Landing page (Task 02)
           </a>
 
           <button
@@ -892,7 +892,9 @@
       if (el.value.trim()) markIntakeControl(el, true);
     }, true);
 
+    let resettingAfterSubmit = false;
     intakeForm.addEventListener('reset', () => {
+      if (resettingAfterSubmit) return;
       setTimeout(() => {
         clearIntakeErrors();
         $('intake-success').classList.add('hidden');
@@ -936,7 +938,9 @@
         return;
       }
       selectedId = id;
+      resettingAfterSubmit = true;
       form.reset();
+      resettingAfterSubmit = false;
       clearIntakeErrors();
       $('intake-success-text').textContent = `Saved ${ref} for ${enquiries[0].company} in the mock database (this browser only).`;
       $('intake-success').classList.remove('hidden');

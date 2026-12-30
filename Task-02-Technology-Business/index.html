@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsOn | AI Automation Services for UK Businesses</title>
+  <meta name="description" content="Practical AI chatbots, voice agents, social media automation, and workflow automation for UK businesses. Reduce manual admin and respond faster without adding headcount.">
+  <meta name="keywords" content="AI automation UK, AI chatbots for UK businesses, AI voice agents UK, social media automation, workflow automation consultancy">
+  <meta property="og:title" content="WhatsOn | AI Automation Services for UK Businesses">
+  <meta property="og:description" content="Practical AI chatbots, voice agents, social media automation, and workflow automation built around existing UK business tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/">
+  <link rel="canonical" href="https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dc2626'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "WhatsOn AI Automation",
+        "description": "AI chatbots, AI voice agents, social media automation, and workflow automation services for UK businesses.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        "serviceType": [
+          "AI Chatbots",
+          "AI Voice Agents",
+          "Social Media Automation",
+          "Workflow Automation"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does it take to deploy an AI chatbot or workflow automation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A focused website chatbot or single workflow integration typically takes two to four weeks from discovery to monitored launch, depending on your existing CRM, booking system, and approval sign-off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do we need to replace our existing CRM, phone system, or calendar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Automations are designed to connect with the tools you already use—such as Microsoft 365, Google Workspace, HubSpot, Xero, or standard VoIP lines—via APIs and webhooks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you handle UK GDPR and customer data privacy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each workflow is scoped to collect only necessary fields, avoid storing sensitive card or medical details inside prompts, and route data through UK or EU-hosted endpoints where your compliance rules require it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when an AI chatbot or voice agent cannot answer a question?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every conversational agent includes clear escalation rules. If confidence is low or a customer asks for a person, the conversation routes to your team with a concise transcript summary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we start with one workflow before automating other departments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Most UK businesses start with one high-friction bottleneck—such as out-of-hours enquiry capture or repetitive admin hand-offs—verify the results, and expand from there."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-alt: #f3f4f6;
+      --bg-subtle: #e5e7eb;
+      --text-main: #18181b;
+      --text-body: #3f3f46;
+      --text-muted: #52525b;
+      --border-subtle: #e4e4e7;
+      --border-strong: #71717a;
+
+      /* Single primary brand colour: high-contrast British crimson */
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-tint: #fef2f2;
+      --primary-border: #fecaca;
+      --on-primary: #ffffff;
+
+      /* Subtle service icon tints */
+      --voice-fg: #1d4ed8;
+      --voice-bg: #eff6ff;
+      --social-fg: #047857;
+      --social-bg: #ecfdf5;
+      --workflow-fg: #b45309;
+      --workflow-bg: #fffbeb;
+
+      /* Semantic feedback tokens */
+      --error-text: #b91c1c;
+      --error-bg: #fef2f2;
+      --success-text: #166534;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05);
+      --shadow-md: 0 8px 24px rgb(24 24 27 / 0.08);
+      --max-width: 1120px;
+      --section-pad: clamp(2.5rem, 4.5vw, 4rem);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--text-body);
+      background-color: var(--bg-page);
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-block-start: 0;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 1.35rem + 2.1vw, 2.75rem);
+      font-weight: 750;
+      margin-block-end: 0.625rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      font-weight: 700;
+      margin-block-end: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-block-end: 0.5rem;
+    }
+
+    p {
+      margin-block-start: 0;
+      margin-block-end: 1rem;
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: var(--primary);
+      text-underline-offset: 0.2em;
+    }
+
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background: var(--text-main);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    section[id],
+    main[id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 48px;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-main);
+    }
+
+    .btn-sm {
+      min-block-size: 44px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9375rem;
+    }
+
+    /* Header & Responsive Navigation */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 100;
+      background-color: rgb(255 255 255 / 0.96);
+      backdrop-filter: blur(8px);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 3.75rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 750;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      min-block-size: 44px;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      anchor-name: --menu-button;
+    }
+
+    .menu-button:hover {
+      background: var(--bg-subtle);
+    }
+
+    .site-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.75rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(85dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      overflow: auto;
+    }
+
+    @supports not selector(:popover-open) {
+      .site-menu[popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-body);
+      font-size: 0.95rem;
+      font-weight: 550;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .site-menu a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .site-menu a.nav-cta {
+      color: var(--primary);
+      font-weight: 650;
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu a.nav-cta {
+      margin-inline-start: 0.5rem;
+      padding-inline: 1rem;
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+    }
+
+    .site-header.is-wide .site-menu a.nav-cta:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-block: clamp(1.125rem, 2.4vw, 1.875rem);
+      background-color: var(--bg-surface);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: clamp(1.25rem, 2.8vw, 2.25rem);
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-block-end: 0.5rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      color: var(--text-body);
+      max-inline-size: 54ch;
+      margin-block-end: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .text-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .text-jump-link:hover {
+      color: var(--primary);
+    }
+
+    /* Trust numbers bar directly under Hero CTA */
+    .hero-metrics {
+      margin-block-start: 1rem;
+      padding-block-start: 0.875rem;
+      border-block-start: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .hero-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-item {
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .metric-value {
+      font-size: 1.2rem;
+      font-weight: 750;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Hero Live Chat Demo Preview */
+    .hero-chat-card {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .chat-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.625rem 0.875rem;
+      background-color: var(--bg-surface);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .chat-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-dot {
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      border-radius: 999px;
+      background-color: #16a34a;
+      flex-shrink: 0;
+    }
+
+    .chat-demo-tag {
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--primary);
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .chat-thread {
+      padding: 0.75rem 0.875rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .chat-msg {
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      max-inline-size: 94%;
+    }
+
+    .chat-msg-user {
+      justify-self: end;
+      background-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .chat-msg-ai {
+      justify-self: start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+    }
+
+    .chat-msg-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-block-start: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--success-text);
+    }
+
+    .chat-prompts {
+      padding: 0.625rem 0.875rem;
+      background-color: var(--bg-surface);
+      border-block-start: 1px solid var(--border-subtle);
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .chat-prompts-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .chat-prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .chat-prompt-btn {
+      min-block-size: 40px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: #f8fafc;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chat-prompt-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chat-prompt-btn[aria-pressed="true"] {
+      background-color: var(--primary-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card:hover,
+      .workflow-step:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Trust Strip (2x2 grid on mobile, 4-col on desktop, larger readable text) */
+    .trust-strip {
+      padding-block: 1.125rem;
+      background-color: var(--bg-alt);
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .trust-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.875rem 1rem;
+    }
+
+    @media (min-width: 860px) {
+      .trust-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem 1.5rem;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 640px) {
+      .trust-item {
+        font-size: 1.0625rem;
+        align-items: center;
+      }
+    }
+
+    .icon-accent {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-block-start: 0.125rem;
+    }
+
+    @media (min-width: 640px) {
+      .icon-accent {
+        margin-block-start: 0;
+      }
+    }
+
+    /* Section Headers & Alternating White / Light Grey Backgrounds */
+    .section {
+      padding-block: var(--section-pad);
+      background-color: var(--bg-surface);
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+      border-block: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-inline-size: 62ch;
+      margin-block-end: clamp(1.25rem, 2.2vw, 1.875rem);
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid: Explicit 2x2 and 2x2->4x1 so zero lone orphan cards appear */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.125rem;
+    }
+
+    @media (min-width: 680px) {
+      .cards-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .cards-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .cards-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background-color: #fafafa;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.125rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .section-alt .card {
+      background-color: var(--bg-surface);
+    }
+
+    .card:hover {
+      border-color: #d4d4d8;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-icon {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .card-service-voice .card-icon {
+      background-color: var(--voice-bg);
+      color: var(--voice-fg);
+    }
+
+    .card-service-social .card-icon {
+      background-color: var(--social-bg);
+      color: var(--social-fg);
+    }
+
+    .card-service-workflow .card-icon {
+      background-color: var(--workflow-bg);
+      color: var(--workflow-fg);
+    }
+
+    /* Distinct layout & visual structure per service card */
+    .card-service-chat {
+      background-color: var(--bg-surface);
+      border-block-start: 4px solid var(--primary);
+    }
+
+    .card-service-voice {
+      background-color: #f8fafc;
+      border-inline-start: 4px solid var(--voice-fg);
+    }
+
+    .card-service-social {
+      background-color: #f7fbf9;
+      border-block-start: 4px solid var(--social-fg);
+    }
+
+    .card-service-workflow {
+      background-color: #fffdf7;
+      border-inline-start: 4px solid var(--workflow-fg);
+    }
+
+    .service-meta-pill {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .service-inline-flow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-block-end: 0.55rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+      font-weight: 650;
+      color: var(--text-main);
+      align-self: flex-start;
+    }
+
+    .card-summary {
+      margin-block-end: 0.5rem;
+      color: var(--text-body);
+      font-size: 1.03125rem;
+      line-height: 1.45;
+    }
+
+    .card-bullets {
+      margin: 0 0 0.625rem;
+      padding-inline-start: 1.2rem;
+      color: var(--text-main);
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+
+    .card-bullets li + li {
+      margin-block-start: 0.3rem;
+    }
+
+    .card-footer-link {
+      margin-block-start: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      font-size: 0.975rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .card-footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Visual Workflow Diagram Section */
+    .workflow-diagram {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 880px) {
+      .workflow-diagram {
+        grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+        gap: 0.625rem;
+        align-items: center;
+      }
+    }
+
+    .workflow-step {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.125rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 0.375rem;
+      align-content: start;
+      block-size: 100%;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .workflow-step:hover {
+      border-color: var(--primary-border);
+    }
+
+    .workflow-step-head {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .workflow-num {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      border-radius: 999px;
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 750;
+      flex-shrink: 0;
+    }
+
+    .workflow-step h3 {
+      margin: 0;
+      font-size: 1.0625rem;
+    }
+
+    .workflow-step p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .workflow-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      padding-block: 0.125rem;
+    }
+
+    .workflow-arrow svg {
+      transform: rotate(90deg);
+    }
+
+    @media (min-width: 880px) {
+      .workflow-arrow svg {
+        transform: none;
+      }
+    }
+
+    /* Use Case Cards */
+    .use-case-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-block-end: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      font-weight: 650;
+    }
+
+    .use-case-dl {
+      margin: 0;
+      display: grid;
+      gap: 0.625rem;
+      font-size: 0.95rem;
+    }
+
+    .use-case-dl div {
+      display: grid;
+      gap: 0.125rem;
+    }
+
+    .use-case-dl dt {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .use-case-dl dd {
+      margin: 0;
+      color: var(--text-body);
+    }
+
+    /* FAQ Section */
+    .faq-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 1.75rem;
+    }
+
+    .faq-toolbar .section-header {
+      margin-block-end: 0;
+    }
+
+    .faq-list {
+      border-block-start: 1px solid var(--border-subtle);
+    }
+
+    .faq-item {
+      border-block-end: 1px solid var(--border-subtle);
+    }
+
+    .faq-item h3 {
+      margin: 0;
+      font-size: 1.0625rem;
+    }
+
+    .faq-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      inline-size: 100%;
+      min-block-size: 56px;
+      padding: 1.125rem 0.25rem;
+      background: transparent;
+      border: 0;
+      color: var(--text-main);
+      font: inherit;
+      font-weight: 650;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .faq-trigger:hover {
+      color: var(--primary);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .faq-panel {
+      padding-block-end: 1.25rem;
+      padding-inline: 0.25rem;
+      color: var(--text-body);
+      max-inline-size: 72ch;
+    }
+
+    /* Contact & Mock Lead Storage Section */
+    .contact-layout {
+      display: grid;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      }
+    }
+
+    .contact-aside {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .process-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .process-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      border-radius: 999px;
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-block-start: 0.125rem;
+    }
+
+    .form-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+
+    .required-mark {
+      color: var(--primary);
+    }
+
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-block-end: 0.15rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      line-height: 1.4;
+      color: var(--text-main);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.875rem;
+      min-block-size: 48px;
+      inline-size: 100%;
+    }
+
+    .field textarea {
+      min-block-size: 116px;
+      resize: vertical;
+    }
+
+    @media (pointer: coarse) {
+      .field input,
+      .field select {
+        min-block-size: 52px;
+      }
+    }
+
+    .field :is(input, select, textarea):is(:user-invalid, .is-invalid) {
+      border-color: var(--error-text);
+      background-color: var(--error-bg);
+    }
+
+    .field-error {
+      display: none;
+      align-items: center;
+      gap: 0.375rem;
+      color: var(--error-text);
+      font-size: 0.875rem;
+      font-weight: 550;
+      margin-block-start: 0.2rem;
+    }
+
+    .field :is(input, select, textarea):is(:user-invalid, .is-invalid) + .field-error {
+      display: flex;
+    }
+
+    .form-status {
+      margin-block-start: 1.25rem;
+      padding: 1rem 1.125rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.95rem;
+    }
+
+    .form-status[hidden] {
+      display: none;
+    }
+
+    /* Mock Lead Storage Demo Panel */
+    .demo-panel {
+      margin-block-start: 3rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .demo-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block-end: 1rem;
+      border-block-end: 1px solid var(--border-subtle);
+      margin-block-end: 1rem;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 0.6875rem 0.75rem;
+      border-block-end: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    td[data-col="email"] {
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background-color: var(--bg-alt);
+      color: var(--text-main);
+      font-weight: 650;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    @media (min-width: 761px) {
+      td[data-col="id"],
+      td[data-col="time"],
+      td[data-col="name"] {
+        white-space: nowrap;
+      }
+    }
+
+    /* Stacked card layout on mobile phones: zero sideways scroll */
+    @media (max-width: 760px) {
+      .table-wrap {
+        overflow-x: visible;
+        border: 0;
+        border-radius: 0;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        inline-size: 100%;
+      }
+
+      thead {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+      }
+
+      tbody {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      tbody tr {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 0.875rem 1rem;
+        box-shadow: var(--shadow-sm);
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        padding: 0;
+        border: 0;
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      tbody td[data-col="name"] {
+        font-weight: 700;
+        font-size: 1.0625rem;
+        color: var(--text-main);
+      }
+
+      tbody td[data-col="status"] {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-block-start: 0.5rem;
+        border-block-start: 1px solid var(--border-subtle);
+      }
+    }
+
+    .status-pill {
+      display: inline-block;
+      inline-size: fit-content;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .status-pill.mock-new {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-pill.mock-sample {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .payload-box {
+      margin-block-start: 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-page);
+      padding: 1rem;
+    }
+
+    .payload-box pre {
+      margin: 0.5rem 0 0;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2rem;
+      background-color: var(--bg-surface);
+      border-block-start: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links a {
+      color: var(--text-body);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (forced-colors: active) {
+      .btn-primary,
+      .logo-mark {
+        border: 1px solid ButtonText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="#top" aria-label="WhatsOn AI Automation home">
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span>WhatsOn</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#use-cases">Use cases</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact" class="nav-cta">Book consultation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (White) -->
+    <section class="hero" aria-labelledby="main-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI Automation for UK Businesses</span>
+          <h1 id="main-heading" tabindex="-1">Automate routine enquiries. Focus on growth.</h1>
+          <p class="hero-lead">
+            WhatsOn builds practical AI chatbots, voice agents, social media workflows, and CRM integrations around your existing UK business tools.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Book a consultation
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#services" class="text-jump-link">
+              Explore four services
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Operational specification highlights">
+            <div class="metric-item">
+              <span class="metric-value">&lt; 5 sec</span>
+              <span class="metric-label">First AI reply target</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">24/7</span>
+              <span class="metric-label">UK enquiry coverage</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">2–4 wks</span>
+              <span class="metric-label">Typical launch scope</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Human approval option</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-chat-card" aria-label="Interactive live chat demo preview">
+          <div class="chat-card-header">
+            <span class="chat-identity">
+              <span class="status-dot" aria-hidden="true"></span>
+              WhatsOn AI Assistant
+            </span>
+            <span class="chat-demo-tag">Mock Live Preview</span>
+          </div>
+
+          <div class="chat-thread" id="hero-chat-thread" aria-live="polite">
+            <div class="chat-msg chat-msg-user" id="hero-chat-user">
+              Hi — can you handle missed calls after 5pm and log leads into HubSpot?
+            </div>
+            <div class="chat-msg chat-msg-ai">
+              <div id="hero-chat-reply">
+                Yes. Our UK voice agent answers overflow calls, captures postcode and urgency, and sends a structured summary straight to HubSpot for your team to approve.
+              </div>
+              <div class="chat-msg-meta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span id="hero-chat-status">Ready for human sign-off &amp; CRM sync</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-prompts">
+            <p class="chat-prompts-label">Try a sample question:</p>
+            <div class="chat-prompt-row">
+              <button type="button" class="chat-prompt-btn" data-chat-topic="calls" aria-pressed="true">Missed calls</button>
+              <button type="button" class="chat-prompt-btn" data-chat-topic="gdpr" aria-pressed="false">UK GDPR</button>
+              <button type="button" class="chat-prompt-btn" data-chat-topic="timeline" aria-pressed="false">Rollout time</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Strip (Light Grey, 2x2 on mobile) -->
+    <div class="trust-strip" role="region" aria-label="Service principles">
+      <div class="container">
+        <ul class="trust-list">
+          <li class="trust-item">
+            <svg class="icon-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Built for UK SMEs</span>
+          </li>
+          <li class="trust-item">
+            <svg class="icon-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Human hand-off included</span>
+          </li>
+          <li class="trust-item">
+            <svg class="icon-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>UK GDPR-conscious</span>
+          </li>
+          <li class="trust-item">
+            <svg class="icon-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Uses your existing stack</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Services Section (White) -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="services-heading">Core AI automation services</h2>
+          <p class="section-lead">Four focused services to capture enquiries faster and cut repetitive admin.</p>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="card card-service-chat" id="service-chatbots">
+            <div class="card-top">
+              <div class="card-title-row">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <h3 style="margin: 0;">AI Chatbots</h3>
+              </div>
+              <span class="service-meta-pill">Web &amp; WhatsApp</span>
+            </div>
+            <p class="card-summary">Instant answers from approved docs with 24/7 lead qualification.</p>
+            <ul class="card-bullets">
+              <li>Grounded strictly in your pricing &amp; FAQs</li>
+              <li>Escalates complex queries with full transcript</li>
+            </ul>
+            <a href="#contact" class="card-footer-link" data-service-select="AI Chatbots">
+              Scope an AI chatbot
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="card card-service-voice" id="service-voice">
+            <div class="card-top">
+              <div class="card-title-row">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <h3 style="margin: 0;">AI Voice Agents</h3>
+              </div>
+              <span class="service-meta-pill">Inbound Calls</span>
+            </div>
+            <div class="service-inline-flow" aria-hidden="true">UK English Voice &bull; Live Staff Transfer</div>
+            <p class="card-summary">Pick up overflow or out-of-hours calls and log callback tickets.</p>
+            <ul class="card-bullets">
+              <li>Captures postcode, issue &amp; callback time</li>
+              <li>Sends structured SMS &amp; CRM summary</li>
+            </ul>
+            <a href="#contact" class="card-footer-link" data-service-select="AI Voice Agents">
+              Scope a voice agent
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="card card-service-social" id="service-social">
+            <div class="card-top">
+              <div class="card-title-row">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                </div>
+                <h3 style="margin: 0;">Social Media Automation</h3>
+              </div>
+              <span class="service-meta-pill">IG &middot; FB &middot; LinkedIn</span>
+            </div>
+            <p class="card-summary">Draft posts from your updates and route DMs into your pipeline.</p>
+            <ul class="card-bullets">
+              <li>Human sign-off before anything goes live</li>
+              <li>Turns social enquiries into CRM records</li>
+            </ul>
+            <a href="#contact" class="card-footer-link" data-service-select="Social Media Automation">
+              Scope social automation
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+
+          <article class="card card-service-workflow" id="service-workflows">
+            <div class="card-top">
+              <div class="card-title-row">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M10 6.5h4M17.5 10v4"></path>
+                  </svg>
+                </div>
+                <h3 style="margin: 0;">Workflow Automation</h3>
+              </div>
+              <span class="service-meta-pill">API Sync</span>
+            </div>
+            <div class="service-inline-flow" aria-hidden="true">Form &rarr; Review &rarr; CRM / Xero</div>
+            <p class="card-summary">Eliminate copy-paste admin across forms, sheets, Xero, and CRMs.</p>
+            <ul class="card-bullets">
+              <li>Automates quote chasing &amp; intake checklists</li>
+              <li>Built-in error alerts and audit logs</li>
+            </ul>
+            <a href="#contact" class="card-footer-link" data-service-select="Workflow Automation">
+              Scope workflow automation
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Workflow Diagram Section (Light Grey) -->
+    <section class="section section-alt" id="workflow" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="workflow-heading">How every enquiry moves from contact to CRM</h2>
+          <p class="section-lead">Fast automated triage with a clear human checkpoint before records hit your pipeline.</p>
+        </div>
+
+        <div class="workflow-diagram" role="list" aria-label="Four-step automation workflow">
+          <article class="workflow-step" role="listitem">
+            <div class="workflow-step-head">
+              <span class="workflow-num" aria-hidden="true">1</span>
+              <h3>Enquiry</h3>
+            </div>
+            <p>Customer reaches out via website chat, inbound phone call, social DM, or contact form.</p>
+          </article>
+
+          <div class="workflow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+
+          <article class="workflow-step" role="listitem">
+            <div class="workflow-step-head">
+              <span class="workflow-num" aria-hidden="true">2</span>
+              <h3>AI reply</h3>
+            </div>
+            <p>Assistant gives an instant, approved answer and captures name, postcode, and urgency.</p>
+          </article>
+
+          <div class="workflow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+
+          <article class="workflow-step" role="listitem">
+            <div class="workflow-step-head">
+              <span class="workflow-num" aria-hidden="true">3</span>
+              <h3>Human approve</h3>
+            </div>
+            <p>Your team reviews the drafted quote or summary with one-click escalation control.</p>
+          </article>
+
+          <div class="workflow-arrow" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+
+          <article class="workflow-step" role="listitem">
+            <div class="workflow-step-head">
+              <span class="workflow-num" aria-hidden="true">4</span>
+              <h3>CRM</h3>
+            </div>
+            <p>Clean lead data, transcript, and next-step task sync to HubSpot, Xero, or Google Sheets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section (White) -->
+    <section class="section" id="benefits" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="benefits-heading">Why UK businesses automate with WhatsOn</h2>
+          <p class="section-lead">Practical operational gains without changing how your team works day to day.</p>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="card">
+            <h3>24/7 response coverage</h3>
+            <p>Capture and qualify evening and weekend enquiries when prospective customers are actively comparing suppliers.</p>
+          </article>
+
+          <article class="card">
+            <h3>Fewer manual hand-offs</h3>
+            <p>Stop copying details between web forms, email threads, Google Sheets, and your CRM by automating the data flow.</p>
+          </article>
+
+          <article class="card">
+            <h3>Consistent triage</h3>
+            <p>Every enquiry is asked the same qualifying questions—location, timeline, and service type—before reaching your staff.</p>
+          </article>
+
+          <article class="card">
+            <h3>Controlled oversight</h3>
+            <p>Approval checkpoints, clear fallback rules, and transparent logs keep your team in control of customer communication.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases Section (Light Grey) -->
+    <section class="section section-alt" id="use-cases" aria-labelledby="use-cases-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="use-cases-heading">Practical UK business use cases</h2>
+          <p class="section-lead">Illustrative scenarios showing how each automation fits common service operations.</p>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="card">
+            <span class="use-case-tag">Trades &amp; Field Services</span>
+            <h3>Missed-call capture on active jobs</h3>
+            <dl class="use-case-dl">
+              <div>
+                <dt>Challenge</dt>
+                <dd>Engineers on site cannot answer incoming phone calls, causing urgent repair leads to call a competitor.</dd>
+              </div>
+              <div>
+                <dt>Automation</dt>
+                <dd>An AI voice agent answers overflow calls, captures postcode and issue urgency, and sends a structured SMS and CRM ticket.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <span class="use-case-tag">Clinics &amp; Appointments</span>
+            <h3>Pre-booking questions &amp; scheduling</h3>
+            <dl class="use-case-dl">
+              <div>
+                <dt>Challenge</dt>
+                <dd>Reception teams spend hours answering repetitive questions on opening times, parking, and treatment availability.</dd>
+              </div>
+              <div>
+                <dt>Automation</dt>
+                <dd>A website AI chatbot answers policy questions from approved copy and directs patients to available booking slots.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <span class="use-case-tag">Property &amp; Lettings</span>
+            <h3>Viewing triage &amp; inbox routing</h3>
+            <dl class="use-case-dl">
+              <div>
+                <dt>Challenge</dt>
+                <dd>Portal enquiries and Instagram DMs arrive across multiple inboxes without consistent tenant pre-screening details.</dd>
+              </div>
+              <div>
+                <dt>Automation</dt>
+                <dd>Social and web automation collects move-in dates and availability, then logs qualified requests into one sheet or CRM.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <span class="use-case-tag">B2B &amp; Professional Services</span>
+            <h3>Onboarding &amp; quote follow-up</h3>
+            <dl class="use-case-dl">
+              <div>
+                <dt>Challenge</dt>
+                <dd>Consultants lose momentum between initial discovery calls, proposal sending, and document chasing.</dd>
+              </div>
+              <div>
+                <dt>Automation</dt>
+                <dd>Workflow automation triggers intake checklists, updates project boards, and schedules polite follow-up reminders.</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (White) -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-toolbar">
+          <div class="section-header">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <p class="section-lead">Direct answers on implementation timelines, integrations, data privacy, and handover.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="faq-toggle-all" aria-expanded="false">
+            Expand all answers
+          </button>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1">
+                <span>How long does it take to deploy an AI chatbot or workflow automation?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-a1" class="faq-panel" hidden="until-found">
+              <p>A focused website chatbot or single workflow integration typically takes two to four weeks from discovery to monitored launch, depending on your existing CRM, booking system, and approval sign-off.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+                <span>Do we need to replace our existing CRM, phone system, or calendar?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-a2" class="faq-panel" hidden="until-found">
+              <p>No. Automations are designed to connect with the tools you already use—such as Microsoft 365, Google Workspace, HubSpot, Xero, or standard VoIP lines—via APIs and webhooks.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+                <span>How do you handle UK GDPR and customer data privacy?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-a3" class="faq-panel" hidden="until-found">
+              <p>Each workflow is scoped to collect only necessary fields, avoid storing sensitive card or medical details inside prompts, and route data through UK or EU-hosted endpoints where your compliance rules require it.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+                <span>What happens when an AI chatbot or voice agent cannot answer a question?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-a4" class="faq-panel" hidden="until-found">
+              <p>Every conversational agent includes clear escalation rules. If confidence is low or a customer asks for a person, the conversation routes to your team with a concise transcript summary.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a5">
+                <span>Can we start with one workflow before automating other departments?</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="faq-a5" class="faq-panel" hidden="until-found">
+              <p>Yes. Most UK businesses start with one high-friction bottleneck—such as out-of-hours enquiry capture or repetitive admin hand-offs—verify the results, and expand from there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Lead Form + Mock Storage Demo (Light Grey) -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-aside">
+            <div>
+              <h2 id="contact-heading">Request a consultation</h2>
+              <p class="section-lead">Tell us which manual tasks or enquiry channels slow your team down. We will reply with a practical scope and integration plan.</p>
+            </div>
+
+            <ol class="process-list">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <span><strong>20-minute workflow review:</strong> Identify the highest-impact automation target in your current process.</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <span><strong>Clear technical scope:</strong> Fixed milestones, tool compatibility check, and human escalation rules.</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <span><strong>Monitored launch:</strong> Tested with synthetic scenarios before connecting live channels.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="form-card">
+            <form id="lead-form" aria-labelledby="contact-heading" novalidate>
+              <!-- Lightweight spam honeypot hidden from keyboard and screen readers -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="lead-website">Leave this field blank</label>
+                <input type="text" id="lead-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="lead-name">Your name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="lead-name"
+                    name="name"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    data-error="lead-name-error"
+                  >
+                  <div id="lead-name-error" class="field-error">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Error"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Please enter your full name (at least 2 characters).</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="lead-email">Business email <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span id="lead-email-hint" class="field-hint">Format: name@company.co.uk</span>
+                  <input
+                    type="email"
+                    id="lead-email"
+                    name="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    required
+                    aria-describedby="lead-email-hint"
+                    data-error="lead-email-error"
+                  >
+                  <div id="lead-email-error" class="field-error">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Error"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Enter a valid business email address such as name@company.co.uk.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="lead-company">Company <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="lead-company"
+                    name="company"
+                    autocomplete="organization"
+                    enterkeyhint="next"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                    data-error="lead-company-error"
+                  >
+                  <div id="lead-company-error" class="field-error">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Error"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Please enter your company or trading name.</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="lead-service">Primary service interest (optional)</label>
+                  <select id="lead-service" name="service">
+                    <option value="General consultation">General consultation</option>
+                    <option value="AI Chatbots">AI Chatbots</option>
+                    <option value="AI Voice Agents">AI Voice Agents</option>
+                    <option value="Social Media Automation">Social Media Automation</option>
+                    <option value="Workflow Automation">Workflow Automation</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="lead-message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span id="lead-message-hint" class="field-hint">Briefly describe what you want to automate and which tools you use.</span>
+                  <textarea
+                    id="lead-message"
+                    name="message"
+                    rows="4"
+                    enterkeyhint="done"
+                    required
+                    minlength="10"
+                    maxlength="1000"
+                    aria-describedby="lead-message-hint"
+                    data-error="lead-message-error"
+                  ></textarea>
+                  <div id="lead-message-error" class="field-error">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Error"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Please enter a short message (at least 10 characters).</span>
+                  </div>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn-primary" id="submit-btn">
+                    Submit enquiry
+                  </button>
+                </div>
+              </div>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Clearly Labelled Mock Lead Storage Demo -->
+        <section class="demo-panel" aria-labelledby="demo-heading">
+          <div class="demo-header">
+            <div>
+              <span class="demo-badge">Mock Integration Demo — Local Browser Storage Only</span>
+              <h3 id="demo-heading" style="margin-block-start: 0.5rem; margin-block-end: 0.25rem;">Simulated Google Sheets / CRM Lead Store</h3>
+              <p class="field-hint" style="margin: 0;">
+                Demonstrates lead capture without live credentials. Entries are saved locally in <code>localStorage</code> using synthetic data; no external API is called.
+              </p>
+            </div>
+            <div class="demo-actions">
+              <a href="../Task-01-Development/index.html" class="btn btn-secondary btn-sm">Open Enquiry Dashboard</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">Export CSV (Sheets format)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-payload-btn" aria-expanded="false" aria-controls="payload-box">Webhook JSON</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="reset-demo-btn">Reset demo data</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Mock stored leads showing timestamp, contact details, company, message, and simulated sync status</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Lead ID</th>
+                  <th scope="col">Timestamp (UTC)</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Business Email</th>
+                  <th scope="col">Company</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Sync Status</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="payload-box" class="payload-box" hidden>
+            <strong>Latest simulated webhook payload (<code>POST /mock/sheets-webhook</code>)</strong>
+            <pre role="region" aria-label="Simulated JSON webhook payload" tabindex="0"><code id="payload-code"></code></pre>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;"><strong>WhatsOn</strong> &mdash; AI Automation Services for UK Businesses (Technical Demo, Synthetic Data Only)</p>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#workflow">How it works</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#use-cases">Use cases</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="../Task-01-Development/index.html">Enquiry dashboard</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1. Responsive Navigation (Inline on wide viewports, Popover on narrow)
+         ------------------------------------------------------------------- */
+      const header = document.getElementById("site-header");
+      const headerInner = document.getElementById("header-inner");
+      const menuButton = document.getElementById("menu-button");
+      const siteMenu = document.getElementById("site-menu");
+      const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+
+      let lastHeaderWidth = 0;
+
+      const syncNavLayout = () => {
+        const currentWidth = headerInner.clientWidth;
+        const wasWide = header.classList.contains("is-wide");
+
+        // Avoid thrashing while collapsed unless width grew
+        if (!wasWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) {
+          return;
+        }
+        lastHeaderWidth = currentWidth;
+
+        const wasOpen = supportsPopover && !wasWide && siteMenu.matches(":popover-open");
+
+        header.classList.add("is-measuring");
+        header.classList.add("is-wide");
+        siteMenu.removeAttribute("popover");
+
+        const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth;
+
+        if (fitsInline) {
+          menuButton.setAttribute("aria-expanded", "false");
+        } else {
+          header.classList.remove("is-wide");
+          if (supportsPopover) {
+            siteMenu.setAttribute("popover", "auto");
+            if (wasOpen) {
+              siteMenu.showPopover();
+            }
+          } else {
+            siteMenu.hidden = !wasOpen;
+          }
+        }
+
+        requestAnimationFrame(() => {
+          header.classList.remove("is-measuring");
+        });
+      };
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(syncNavLayout);
+        ro.observe(headerInner);
+        ro.observe(siteMenu);
+      } else {
+        window.addEventListener("resize", syncNavLayout);
+      }
+      syncNavLayout();
+
+      if (supportsPopover) {
+        siteMenu.addEventListener("toggle", (event) => {
+          menuButton.setAttribute("aria-expanded", String(event.newState === "open"));
+        });
+      } else {
+        menuButton.addEventListener("click", () => {
+          const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+          menuButton.setAttribute("aria-expanded", String(!isOpen));
+          siteMenu.hidden = isOpen;
+        });
+      }
+
+      // Close mobile popover when choosing an in-page anchor link
+      siteMenu.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href^='#']");
+        if (!link) return;
+        if (supportsPopover && !header.classList.contains("is-wide") && siteMenu.matches(":popover-open")) {
+          siteMenu.hidePopover();
+        } else if (!supportsPopover && !header.classList.contains("is-wide")) {
+          siteMenu.hidden = true;
+          menuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         1b. Hero Live Chat Demo Preview
+         ------------------------------------------------------------------- */
+      const CHAT_TOPICS = {
+        calls: {
+          user: "Hi — can you handle missed calls after 5pm and log leads into HubSpot?",
+          reply: "Yes. Our UK voice agent answers overflow calls, captures postcode and urgency, and sends a structured summary straight to HubSpot for your team to approve.",
+          status: "Ready for human sign-off & CRM sync"
+        },
+        gdpr: {
+          user: "How do you keep customer enquiry data compliant with UK GDPR?",
+          reply: "We collect only essential enquiry fields, avoid storing sensitive data in prompts, and route webhooks through UK/EU endpoints under your retention rules.",
+          status: "UK GDPR-conscious data routing"
+        },
+        timeline: {
+          user: "How long does it take to launch one workflow or chatbot?",
+          reply: "Most single-channel chatbots or CRM automations go from discovery to monitored launch in two to four weeks without replacing your current tools.",
+          status: "2–4 week scoped rollout"
+        }
+      };
+
+      const chatUserEl = document.getElementById("hero-chat-user");
+      const chatReplyEl = document.getElementById("hero-chat-reply");
+      const chatStatusEl = document.getElementById("hero-chat-status");
+      const chatPromptButtons = Array.from(document.querySelectorAll("[data-chat-topic]"));
+
+      chatPromptButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const topic = CHAT_TOPICS[btn.getAttribute("data-chat-topic")];
+          if (!topic) return;
+          chatUserEl.textContent = topic.user;
+          chatReplyEl.textContent = topic.reply;
+          chatStatusEl.textContent = topic.status;
+          chatPromptButtons.forEach((other) => {
+            other.setAttribute("aria-pressed", String(other === btn));
+          });
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         2. Service Card Shortcuts -> Pre-select interest in contact form
+         ------------------------------------------------------------------- */
+      const serviceSelect = document.getElementById("lead-service");
+      const nameInput = document.getElementById("lead-name");
+
+      document.querySelectorAll("[data-service-select]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const chosen = link.getAttribute("data-service-select");
+          if (chosen && serviceSelect) {
+            serviceSelect.value = chosen;
+          }
+          // Move focus into the form smoothly after anchor scroll
+          setTimeout(() => {
+            nameInput?.focus({ preventScroll: true });
+          }, 250);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         3. FAQ Accordion (Heading + Button disclosures, find-in-page aware)
+         ------------------------------------------------------------------- */
+      const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
+      const faqToggleAllBtn = document.getElementById("faq-toggle-all");
+
+      const syncFaqToggleAllState = () => {
+        const allOpen = faqTriggers.every((btn) => btn.getAttribute("aria-expanded") === "true");
+        faqToggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+        faqToggleAllBtn.textContent = allOpen ? "Collapse all answers" : "Expand all answers";
+      };
+
+      const setFaqItemState = (trigger, open) => {
+        const panelId = trigger.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        trigger.setAttribute("aria-expanded", String(open));
+        panel.hidden = open ? false : "until-found";
+      };
+
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const isOpen = trigger.getAttribute("aria-expanded") === "true";
+          setFaqItemState(trigger, !isOpen);
+          syncFaqToggleAllState();
+        });
+      });
+
+      faqToggleAllBtn.addEventListener("click", () => {
+        const expand = faqToggleAllBtn.getAttribute("aria-expanded") !== "true";
+        faqTriggers.forEach((trigger) => setFaqItemState(trigger, expand));
+        syncFaqToggleAllState();
+      });
+
+      document.addEventListener("beforematch", (event) => {
+        const panel = event.target;
+        if (!panel.classList?.contains("faq-panel")) return;
+        const trigger = document.querySelector(`.faq-trigger[aria-controls="${CSS.escape(panel.id)}"]`);
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", "true");
+          syncFaqToggleAllState();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         4. Accessible Form Validation (Blur/Change + Input clear + Submit)
+         ------------------------------------------------------------------- */
+      const form = document.getElementById("lead-form");
+      const emailInput = document.getElementById("lead-email");
+      const submitBtn = document.getElementById("submit-btn");
+      const formStatus = document.getElementById("form-status");
+
+      // Stricter email check so incomplete addresses like "name@domain" are flagged
+      const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      const validateFieldConstraints = (el) => {
+        if (!el.matches("input, textarea")) return;
+        const trimmed = el.value.trim();
+
+        if (el.hasAttribute("required") && el.value.length > 0 && trimmed.length === 0) {
+          el.setCustomValidity("This field cannot contain only spaces.");
+          return;
+        }
+
+        if (el === emailInput) {
+          if (trimmed && !EMAIL_PATTERN.test(trimmed)) {
+            el.setCustomValidity("Enter a valid business email address such as name@company.co.uk.");
+            return;
+          }
+        } else if (el.hasAttribute("minlength")) {
+          const min = Number(el.getAttribute("minlength"));
+          if (trimmed.length > 0 && trimmed.length < min) {
+            el.setCustomValidity(`Please enter at least ${min} non-space characters.`);
+            return;
+          }
+        }
+        el.setCustomValidity("");
+      };
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute("aria-describedby") || "")
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      };
+
+      // Single polite live region for deferred blur announcements
+      const announcer = document.createElement("div");
+      announcer.setAttribute("aria-live", "polite");
+      announcer.className = "visually-hidden";
+      document.body.append(announcer);
+      let announceTimer;
+      let announcedField;
+
+      const spokenText = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute("aria-label")}: `));
+        return copy.textContent.replace(/\s+/g, " ").trim();
+      };
+
+      const announceError = (el) => {
+        const error = document.getElementById(el.dataset.error);
+        if (!error) return;
+        const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : "";
+        clearTimeout(announceTimer);
+        announcer.textContent = "";
+        announcedField = el;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = label + spokenText(error);
+        }, 500);
+      };
+
+      const dirtyFields = new WeakSet();
+      const announcedFields = new WeakSet();
+      const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
+
+      const syncFieldState = (el, { announce = false, forceCheck = false } = {}) => {
+        if (!el.matches?.("input, select, textarea") || el.type === "hidden" || el.name === "website") return;
+        validateFieldConstraints(el);
+
+        const hasInteracted = dirtyFields.has(el) || forceCheck;
+        if (!hasInteracted) return;
+
+        const isInvalid = !el.validity.valid;
+        const errorNode = document.getElementById(el.dataset.error || "");
+        const errorText = errorNode?.querySelector("span");
+        if (errorText) {
+          if (!errorText.dataset.default) errorText.dataset.default = errorText.textContent;
+          errorText.textContent = isInvalid && el.validity.customError ? el.validationMessage : errorText.dataset.default;
+        }
+        el.classList.toggle("is-invalid", isInvalid);
+        el.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+        linkError(el, isInvalid);
+
+        if (isInvalid) {
+          if (announce && !announcedFields.has(el)) {
+            announceError(el);
+            announcedFields.add(el);
+          }
+        } else {
+          announcedFields.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+          }
+        }
+      };
+
+      const validatedControls = Array.from(form.querySelectorAll("input[data-error], textarea[data-error]"));
+      validatedControls.forEach((el) => el.setAttribute("aria-invalid", "false"));
+
+      form.addEventListener("input", (event) => {
+        const el = event.target;
+        if (!el.dataset?.error) return;
+        dirtyFields.add(el);
+        formStatus.hidden = true;
+        if (el.getAttribute("aria-invalid") === "true" || el.classList.contains("is-invalid")) {
+          syncFieldState(el, { announce: false, forceCheck: true });
+        }
+      });
+
+      form.addEventListener("blur", (event) => {
+        const el = event.target;
+        if (!el.dataset?.error) return;
+        if (el.value.trim().length > 0 || dirtyFields.has(el)) {
+          dirtyFields.add(el);
+          syncFieldState(el, { announce: true, forceCheck: true });
+        }
+      }, true);
+
+      /* -------------------------------------------------------------------
+         5. Mock Lead Storage (localStorage + CSV export + Webhook JSON)
+         ------------------------------------------------------------------- */
+      const STORAGE_KEY = "whatson_mock_leads_v1";
+
+      const SAMPLE_LEADS = [
+        {
+          id: "WO-2026-1001",
+          timestamp: "2026-12-29T09:15:00Z",
+          name: "Hannah Davies",
+          email: "h.davies@midlands-heating.example.co.uk",
+          company: "Midlands Heating & Plumbing Ltd",
+          service: "AI Voice Agents",
+          message: "Looking to capture missed emergency call-outs when engineers are on site.",
+          status: "Sample record"
+        },
+        {
+          id: "WO-2026-1002",
+          timestamp: "2026-12-30T11:40:00Z",
+          name: "Oliver Patel",
+          email: "oliver@harbour-dental.example.co.uk",
+          company: "Harbour Dental Practice",
+          service: "AI Chatbots",
+          message: "Want a website chatbot for common hygiene appointment and parking questions.",
+          status: "Sample record"
+        }
+      ];
+
+      const loadLeads = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [...SAMPLE_LEADS];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : [...SAMPLE_LEADS];
+        } catch {
+          return [...SAMPLE_LEADS];
+        }
+      };
+
+      const saveLeads = (leads) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      const nextLeadId = (leads) => {
+        const max = leads.reduce((m, lead) => {
+          const n = Number(String(lead.id || "").split("-").pop());
+          return Number.isFinite(n) ? Math.max(m, n) : m;
+        }, 1000);
+        return `WO-2026-${max + 1}`;
+      };
+
+      const leadsTbody = document.getElementById("leads-tbody");
+      const payloadBox = document.getElementById("payload-box");
+      const payloadCode = document.getElementById("payload-code");
+      const togglePayloadBtn = document.getElementById("toggle-payload-btn");
+      const exportCsvBtn = document.getElementById("export-csv-btn");
+      const resetDemoBtn = document.getElementById("reset-demo-btn");
+
+      const formatWebhookPayload = (lead) => JSON.stringify({
+        mode: "mock_demo",
+        destination: "Google Sheets / CRM Webhook (Simulated)",
+        http_status: 201,
+        lead
+      }, null, 2);
+
+      const renderLeads = () => {
+        const leads = loadLeads();
+        leadsTbody.replaceChildren();
+
+        for (const lead of leads) {
+          const tr = document.createElement("tr");
+          const displayTime = String(lead.timestamp || "").replace("T", " ").replace(":00Z", " UTC").replace("Z", " UTC");
+
+          // Order Name, Email, Message/Company/ID cleanly and tag data-label for mobile card stacking
+          const cells = [
+            { label: "Lead ID", col: "id", value: lead.id },
+            { label: "Time (UTC)", col: "time", value: displayTime },
+            { label: "Name", col: "name", value: lead.name },
+            { label: "Email", col: "email", value: lead.email },
+            { label: "Company", col: "company", value: lead.company },
+            { label: "Message", col: "message", value: `${lead.service ? `[${lead.service}] ` : ""}${lead.message}` }
+          ];
+
+          for (const cell of cells) {
+            const td = document.createElement("td");
+            td.dataset.label = cell.label;
+            td.dataset.col = cell.col;
+            td.textContent = cell.value;
+            tr.append(td);
+          }
+
+          const statusTd = document.createElement("td");
+          statusTd.dataset.label = "Status";
+          statusTd.dataset.col = "status";
+          const pill = document.createElement("span");
+          const isNew = lead.status === "Mock stored";
+          pill.className = `status-pill ${isNew ? "mock-new" : "mock-sample"}`;
+          pill.textContent = lead.status;
+          statusTd.append(pill);
+          tr.append(statusTd);
+
+          leadsTbody.append(tr);
+        }
+
+        payloadCode.textContent = formatWebhookPayload(leads[0]);
+      };
+
+      renderLeads();
+
+      togglePayloadBtn.addEventListener("click", () => {
+        const isOpen = togglePayloadBtn.getAttribute("aria-expanded") === "true";
+        togglePayloadBtn.setAttribute("aria-expanded", String(!isOpen));
+        payloadBox.hidden = isOpen;
+      });
+
+      exportCsvBtn.addEventListener("click", () => {
+        const leads = loadLeads();
+        const headers = ["Lead ID", "Timestamp (UTC)", "Name", "Business Email", "Company", "Service Interest", "Message", "Sync Status"];
+        const escapeCsv = (val) => `"${String(val ?? "").replaceAll('"', '""')}"`;
+        const rows = [
+          headers.map(escapeCsv).join(","),
+          ...leads.map((l) => [l.id, l.timestamp, l.name, l.email, l.company, l.service, l.message, l.status].map(escapeCsv).join(","))
+        ];
+        const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "whatson-mock-leads.csv";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      resetDemoBtn.addEventListener("click", () => {
+        if (!saveLeads([...SAMPLE_LEADS])) {
+          formStatus.textContent = "Mock store is blocked in this browser, so the demo data was not reset.";
+          formStatus.hidden = false;
+          return;
+        }
+        renderLeads();
+        formStatus.hidden = true;
+      });
+
+      /* -------------------------------------------------------------------
+         6. Form Submission Handler
+         ------------------------------------------------------------------- */
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        // Silently drop obvious bot fills in hidden honeypot
+        if (form.elements.website?.value.trim()) {
+          return;
+        }
+
+        let firstInvalid = null;
+        for (const el of validatedControls) {
+          dirtyFields.add(el);
+          announcedFields.add(el); // Focus handles announcement on failed submit
+          syncFieldState(el, { announce: false, forceCheck: true });
+          if (!el.validity.valid && !firstInvalid) {
+            firstInvalid = el;
+          }
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Saving mock enquiry...";
+
+        const formData = new FormData(form);
+        const existing = loadLeads();
+        const newLead = {
+          id: nextLeadId(existing),
+          timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+          name: String(formData.get("name") || "").trim(),
+          email: String(formData.get("email") || "").trim(),
+          company: String(formData.get("company") || "").trim(),
+          service: String(formData.get("service") || "General consultation"),
+          message: String(formData.get("message") || "").trim(),
+          status: "Mock stored"
+        };
+
+        // Brief simulated async webhook call
+        setTimeout(() => {
+          const updated = [newLead, ...existing];
+          if (!saveLeads(updated)) {
+            formStatus.textContent = "Mock store is blocked in this browser, so this enquiry was not saved.";
+            formStatus.hidden = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit enquiry";
+            return;
+          }
+          renderLeads();
+
+          form.reset();
+          validatedControls.forEach((el) => {
+            dirtyFields.delete(el);
+            announcedFields.delete(el);
+            el.classList.remove("is-invalid");
+            el.setAttribute("aria-invalid", "false");
+            linkError(el, false);
+            el.setCustomValidity("");
+          });
+
+          formStatus.textContent = `Enquiry logged as ${newLead.id} (Mock Demo — saved locally in your browser and added to the table below).`;
+          formStatus.hidden = false;
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit enquiry";
+        }, 300);
+      });
+    })();
+  </script>
+</body>
+</html>
