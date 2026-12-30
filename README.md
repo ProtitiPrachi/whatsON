@@ -1,13 +1,14 @@
-﻿# WhatsOn â€” Assessment Submissions
+﻿# WhatsOn — Assessment Submissions
 
 Self-contained submission projects organised into two separate folders.
 
-| Folder | Project | Live GitHub Pages demo | Documentation |
+| Folder | Project | Live preview (works now, served from GitHub) | Documentation |
 | --- | --- | --- | --- |
-| [`Task-01-Development/`](./Task-01-Development) | AI-Powered Business Enquiry Management System (customer enquiry form, mock database, admin dashboard, search/filters, status updates, editable AI reply drafting) | https://protitiprachi.github.io/whatsON/Task-01-Development/ | [README](./Task-01-Development/README.md) |
-| [`Task-02-Technology-Business/`](./Task-02-Technology-Business) | AI Automation Service Landing Page â€” UK AI automation marketing page with validated lead capture and mock Sheets/CRM storage | https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/ | [README](./Task-02-Technology-Business/README.md) |
+| [`Task-01-Development/`](./Task-01-Development) | AI-Powered Business Enquiry Management System (customer enquiry form, mock database, admin dashboard, search/filters, status updates, editable AI reply drafting) | [Open live preview](https://raw.githack.com/ProtitiPrachi/whatsON/main/Task-01-Development/index.html) | [README](./Task-01-Development/README.md) |
+| [`Task-02-Technology-Business/`](./Task-02-Technology-Business) | AI Automation Service Landing Page — UK AI automation marketing page with validated lead capture and mock Sheets/CRM storage | [Open live preview](https://raw.githack.com/ProtitiPrachi/whatsON/main/Task-02-Technology-Business/index.html) | [README](./Task-02-Technology-Business/README.md) |
 
-The root [`index.html`](./index.html) is a small landing hub linking to both projects, so https://protitiprachi.github.io/whatsON/ works as an entry point.
+- **Root hub page (live preview):** https://raw.githack.com/ProtitiPrachi/whatsON/main/index.html — links to both projects.
+- **How to open the live preview:** RawGitHack serves the exact files from this GitHub repository. On your **first visit per browser** it displays a security notice — click **"Open the page"** once. After that the pages load with full styling and scripts, and links between the two projects work directly.
 
 ## Run locally
 
@@ -30,6 +31,11 @@ Then open:
 - Nothing is sent to an external server; **Approve & Complete** does not send real email.
 - Setup steps, screenshots, AI tools and prompts, test cases and known limitations are documented inside each folder's README.
 
-## Deployment (GitHub Pages)
+## Deployment status (GitHub Pages)
 
-GitHub Pages is configured to publish directly from the **`main`** branch (root `/`) with **`.nojekyll`** so files are served as plain static assets without any build step or GitHub Actions runner. Every push to `main` is published automatically by GitHub Pages, and each folder is served intact, so relative links between the two apps and their screenshot images work on both GitHub Pages and local servers.
+- GitHub Pages is enabled on this repository (source: GitHub Actions, `build_type: workflow`), and the official deployment workflow is included at `.github/workflows/pages.yml`. Once active, it publishes the exact structure above to:
+  - Hub: https://protitiprachi.github.io/whatsON/
+  - Task 01: https://protitiprachi.github.io/whatsON/Task-01-Development/
+  - Task 02: https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/
+- **Current limitation:** GitHub has placed an account-level restriction on `ProtitiPrachi` that prevents GitHub Actions jobs triggered by `push`/`workflow_dispatch` (including GitHub Pages builds and self-hosted runner jobs) from being assigned to runners — they stay in `queued` status. This is an account restriction on GitHub's side, not a repository configuration issue.
+- **How to finish GitHub Pages activation:** Once GitHub Support lifts the Actions restriction on the account (via https://support.github.com → Actions), open **Actions → Deploy GitHub Pages → Run workflow** (or push any commit). The Pages URLs above will then go live automatically. The RawGitHack links above are provided so the deployed code from GitHub can be reviewed immediately without waiting on that restriction.

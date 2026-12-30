@@ -1,21 +1,22 @@
-# Task 02 — AI Automation Service Landing Page (Technology / Part A)
+﻿# Task 02 â€” AI Automation Service Landing Page (Technology / Part A)
 
 A responsive marketing landing page for **WhatsOn**, offering AI automation services to UK businesses, with a validated lead-capture form and a clearly labelled mock lead storage integration.
 
 - **Repository folder:** [`Task-02-Technology-Business/`](https://github.com/ProtitiPrachi/whatsON/tree/main/Task-02-Technology-Business)
-- **Live demo (GitHub Pages):** https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/
-- **Direct file URL:** https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/index.html
+- **Live browser preview (works now):** https://raw.githack.com/ProtitiPrachi/whatsON/main/Task-02-Technology-Business/index.html
+  - Served directly from this GitHub repository with all inline CSS/JS. On your **first visit per browser**, click **"Open the page"** once on RawGitHack's notice.
+- **GitHub Pages URL (deployed automatically once GitHub Actions is unrestricted on the account):** https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/
 - **Main source file:** `index.html` (single-file HTML with embedded CSS and vanilla JavaScript; works offline without a CDN)
 
 ---
 
 ## 1. Setup steps
 
-### Option A — Open directly
+### Option A â€” Open directly
 1. Open `index.html` in any modern browser (Chrome, Edge, Firefox, Safari).
 2. All styling is inline in the file, so the visual design works even with no internet connection.
 
-### Option B — Local HTTP server (from repository root)
+### Option B â€” Local HTTP server (from repository root)
 
 ```bash
 python -m http.server 4173
@@ -27,7 +28,8 @@ Then open:
 - Root hub page: `http://127.0.0.1:4173/` links to both Task 01 and Task 02.
 
 ### Live demo
-- https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/
+- Live preview (works now): https://raw.githack.com/ProtitiPrachi/whatsON/main/Task-02-Technology-Business/index.html
+- GitHub Pages URL (see Deployment note in root README): https://protitiprachi.github.io/whatsON/Task-02-Technology-Business/
 
 ---
 
@@ -42,7 +44,7 @@ Then open:
 | FAQs (answer-focused content) | `#faq` accordion with concise, direct answers to common buyer questions |
 | Contact form with validation and calls to action | `#contact` `#lead-form`: name, business email, company, optional primary service, message, hidden honeypot spam field, inline errors and `role="status"` confirmation |
 | Title, meta description, keywords | `<title>WhatsOn \| AI Automation Services for UK Businesses</title>`, `meta[name="description"]`, `meta[name="keywords"]`, `og:title`, `og:description`, `og:url`, canonical link |
-| Semantic headings and structure | `<header>`, `<nav>`, `<main>`, `<section aria-labelledby="...">`, `<h1>` → `<h2>` → `<h3>` hierarchy, `<footer>`, skip link, accessible labels and ARIA attributes |
+| Semantic headings and structure | `<header>`, `<nav>`, `<main>`, `<section aria-labelledby="...">`, `<h1>` â†’ `<h2>` â†’ `<h3>` hierarchy, `<footer>`, skip link, accessible labels and ARIA attributes |
 | Answer-focused content / structured data | Direct-answer FAQ copy plus JSON-LD structured data (`ProfessionalService` and `FAQPage` schema in `<script type="application/ld+json">`) |
 | Lead storage demonstration (mock allowed) | Saves validated leads to `localStorage` (`whatson_mock_leads_v1`), renders them in the simulated Google Sheets / CRM table, exports a real CSV file, and previews a simulated webhook JSON payload |
 
@@ -69,20 +71,20 @@ Then open:
 ### 4.3 Validated lead saved into the mock Sheets / CRM store
 ![Lead storage mock CRM](screenshots/03-lead-storage-mock-crm.png)
 
-### 4.4 Mobile layout (`390×844`)
+### 4.4 Mobile layout (`390Ã—844`)
 ![Landing mobile](screenshots/04-landing-mobile.png)
 
 ---
 
 ## 5. Verified test results
 
-Tested in Chrome on 30 December 2026 (desktop `1440×960` and mobile `390×844`):
+Tested in Chrome on 30 December 2026 (desktop `1440Ã—960` and mobile `390Ã—844`):
 
 1. **Form validation & mock lead storage (Pass):**
    - Clicking **Submit enquiry** on an empty form flags 4 required fields as invalid (`aria-invalid="true"`) with inline errors.
    - Submitting valid details (`Jordan Ellis`, `jordan.ellis@example.co.uk`, `Harbourview Logistics Ltd`, `Workflow Automation`, message > 10 chars) saves the lead to `localStorage` (`status: "Mock stored"`), updates the mock CRM table from 2 to 3 rows, and displays a confirmation message containing `"Mock Demo"`.
 2. **Mobile responsiveness (Pass):**
-   - At `390×844` the document `scrollWidth` fits within `innerWidth` with no horizontal overflow.
+   - At `390Ã—844` the document `scrollWidth` fits within `innerWidth` with no horizontal overflow.
 3. **Console health (Pass):**
    - Zero uncaught JavaScript errors and no missing favicon/resource 404s on fresh loads.
 
@@ -104,3 +106,4 @@ Tested in Chrome on 30 December 2026 (desktop `1440×960` and mobile `390×844`)
 - **Per-browser data:** Saved leads do not sync across browsers or devices and can be cleared via **Reset demo data** or browser site-data controls.
 - **Lead store separation:** Leads submitted on this landing page are stored under `whatson_mock_leads_v1` and do not automatically appear in the Task 01 dashboard (`whatson_mock_enquiries_v1`).
 - **Live demo notice:** Because this is a demonstration deployment, the page labels stored entries as mock/sample and contains no real customer data.
+
