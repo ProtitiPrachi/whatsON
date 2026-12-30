@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsOn — Business Enquiry Management</title>
+  <meta name="description" content="WhatsOn business enquiry dashboard demo — triage customer enquiries, draft mock replies, and manage status locally in your browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23dc2626'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Company Header Box with Scoped Subtle Mouse-Follow Snow */
+    .company-header {
+      position: relative;
+      overflow: hidden;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #dc2626;
+    }
+
+    #hero-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Clean Accessible Form Validation */
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+    :is(input, select, textarea):user-valid {
+      border-color: #16a34a !important;
+    }
+    .error-msg {
+      display: none;
+    }
+
+    /* Native Modal Dialog */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4">
+
+    <!-- 1. COMPACT COMPANY BOX HEADER (Scoped Snow + Mouse Slide) -->
+    <header id="company-hero-box" class="company-header rounded-xl px-5 py-4 shadow-sm">
+      <canvas id="hero-snow-canvas" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-lg bg-red-600 text-white grid place-items-center font-bold text-xl shrink-0" aria-hidden="true">
+            W
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              WhatsOn Business Enquiries
+            </h1>
+            <p class="text-sm text-slate-600">
+              Customer intake, triage, and AI-assisted response workspace. Mock demo — saved in this browser only.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="../"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 transition-colors"
+          >
+            &larr; Landing page
+          </a>
+
+          <button
+            type="button"
+            id="snow-toggle-btn"
+            class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+            title="Toggle ambient header snow"
+          >
+            <span id="snow-toggle-label">Pause snow</span>
+          </button>
+
+          <nav aria-label="Workspace views" class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+            <button
+              type="button"
+              data-tab="dashboard"
+              class="tab-btn px-4 py-2 rounded-md text-sm font-semibold bg-red-600 text-white transition-colors"
+            >
+              Dashboard
+            </button>
+            <button
+              type="button"
+              data-tab="submit"
+              class="tab-btn px-4 py-2 rounded-md text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
+            >
+              New Enquiry Form
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: ADMIN DASHBOARD -->
+    <main id="panel-dashboard" class="space-y-4">
+
+      <!-- Lean KPI Summary Bar (Low visual weight so the work list dominates) -->
+      <section aria-label="Enquiry summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-600">Total Enquiries</div>
+            <div id="kpi-total" class="text-2xl font-bold tabular-nums text-slate-900 mt-0.5">12</div>
+          </div>
+          <span class="text-sm font-medium text-slate-500" id="kpi-ai-meta">6 drafted</span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-600">Pending</div>
+            <div id="kpi-pending" class="text-2xl font-bold tabular-nums text-amber-700 mt-0.5">4</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500" aria-hidden="true"></span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-600">In Progress</div>
+            <div id="kpi-progress" class="text-2xl font-bold tabular-nums text-slate-800 mt-0.5">3</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-500" aria-hidden="true"></span>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-600">Completed</div>
+            <div id="kpi-completed" class="text-2xl font-bold tabular-nums text-emerald-700 mt-0.5">5</div>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT: Compact Search/Filter + Clean Scannable Customer List -->
+        <section class="lg:col-span-7 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden" aria-labelledby="list-heading">
+          <!-- Single Compact Search & Filter Bar -->
+          <div class="px-4 py-3 border-b border-slate-200 bg-slate-50">
+            <h2 id="list-heading" class="visually-hidden">Customer Enquiries List</h2>
+            <search>
+              <form id="search-form" class="flex flex-col sm:flex-row gap-2.5" role="search">
+                <label for="q" class="visually-hidden">Search enquiries</label>
+                <input
+                  id="q"
+                  type="search"
+                  placeholder="Search customer, company, or query..."
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  class="flex-1 px-3.5 py-2 text-sm rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 min-h-[42px]"
+                />
+                <label for="status-filter" class="visually-hidden">Filter by status</label>
+                <select
+                  id="status-filter"
+                  class="sm:w-36 px-3 py-2 text-sm font-medium rounded-lg bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 min-h-[42px]"
+                >
+                  <option value="All">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <label for="service-filter" class="visually-hidden">Filter by service</label>
+                <select
+                  id="service-filter"
+                  class="sm:w-44 px-3 py-2 text-sm font-medium rounded-lg bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 min-h-[42px]"
+                >
+                  <option value="All">All Services</option>
+                  <option value="Website Design & Build">Website Design</option>
+                  <option value="AI Chatbot & Assistant">AI Chatbot</option>
+                  <option value="CRM & Pipeline Setup">CRM Setup</option>
+                  <option value="Workflow Automation">Automation</option>
+                  <option value="Custom Web Application">Custom Web App</option>
+                  <option value="Cloud & Security Audit">Security Audit</option>
+                </select>
+              </form>
+            </search>
+          </div>
+
+          <!-- Clean Customer List (Large Name, Company below, Priority + Date, Clear Query, Status Badge on Right) -->
+          <div id="enquiry-list" role="list" class="divide-y divide-slate-200 max-h-[640px] overflow-y-auto"></div>
+
+          <div id="empty-msg" class="hidden p-10 text-center">
+            <p class="text-base font-semibold text-slate-700">No enquiries match your search.</p>
+            <p class="text-sm text-slate-500 mt-1">Adjust the search text or filters above.</p>
+          </div>
+        </section>
+
+        <!-- RIGHT: Elevated Detail & AI Suggested Response Workspace -->
+        <aside id="ai-studio-card" class="lg:col-span-5 bg-white border-2 border-slate-300 rounded-xl shadow-md overflow-hidden lg:sticky lg:top-4" aria-labelledby="studio-heading">
+          <!-- Clear Visual Header with Primary Brand Red Accent -->
+          <div class="px-5 py-4 bg-slate-900 text-white border-b-4 border-red-600 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="studio-heading" class="text-base font-bold tracking-tight">AI Suggested Response</h2>
+                <span id="studio-ref" class="text-xs font-semibold px-2 py-0.5 rounded bg-red-600 text-white">
+                  ENQ-2026-101
+                </span>
+              </div>
+              <p class="text-sm text-slate-300 mt-0.5">Mock template reply — review and edit before approving</p>
+            </div>
+            <button
+              type="button"
+              id="open-audit-btn"
+              class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-colors"
+            >
+              History
+            </button>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Customer Context + Status Control -->
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
+              <div>
+                <div id="studio-name" class="text-lg font-bold text-slate-900">John Smith</div>
+                <div id="studio-company" class="text-sm font-medium text-slate-600">Northstar Retail Ltd • john.smith@northstar.example</div>
+                <div id="studio-meta" class="text-sm text-slate-500 mt-1">Website Design &amp; Build • High Priority • Dec 30, 17:40</div>
+              </div>
+              <div class="shrink-0">
+                <label for="studio-status" class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Status</label>
+                <select id="studio-status" class="px-3 py-2 text-sm font-semibold rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[42px] focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Full Customer Query -->
+            <div>
+              <div class="text-sm font-semibold text-slate-800 mb-1.5">Customer Enquiry</div>
+              <blockquote id="studio-message" class="text-sm leading-relaxed text-slate-800 bg-slate-50 border border-slate-200 border-l-4 border-l-red-600 rounded-r-lg p-3.5 m-0"></blockquote>
+            </div>
+
+            <!-- Streamlined AI Generation Bar (One Tone Select + One Primary Generate Button) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-end gap-2.5">
+                <div class="flex-1">
+                  <label for="tone-select" class="block text-sm font-semibold text-slate-800 mb-1">Reply Tone</label>
+                  <select id="tone-select" class="w-full px-3 py-2 text-sm font-medium rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[42px]">
+                    <option value="executive">Executive &amp; Warm</option>
+                    <option value="concise">Concise &amp; Direct</option>
+                    <option value="technical">Technical Discovery</option>
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  id="generate-btn"
+                  class="px-4 py-2.5 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors min-h-[42px] shrink-0"
+                >
+                  Generate AI Reply
+                </button>
+              </div>
+
+              <div>
+                <label for="guidance-input" class="block text-sm font-medium text-slate-700 mb-1">Optional Note for AI (optional)</label>
+                <input
+                  id="guidance-input"
+                  type="text"
+                  placeholder="e.g., Mention 2-week discovery sprint"
+                  class="w-full px-3 py-2 text-sm rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 min-h-[40px]"
+                />
+              </div>
+            </div>
+
+            <!-- Editable AI Response Area -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="draft-textarea" class="text-sm font-semibold text-slate-800">Suggested Reply (Editable)</label>
+                <span id="engine-tag" class="text-sm text-slate-500">Ready to draft</span>
+              </div>
+              <textarea
+                id="draft-textarea"
+                rows="6"
+                placeholder="Click Generate AI Reply above to create a tailored response draft, then edit before approving..."
+                class="w-full p-3.5 text-sm rounded-lg bg-white border border-slate-300 text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600"
+              ></textarea>
+            </div>
+
+            <!-- Clear Bottom Action Row (Only 2 Primary Actions + Quiet Copy) -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+              <button
+                type="button"
+                id="copy-btn"
+                class="px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-300 transition-colors min-h-[42px]"
+              >
+                Copy Text
+              </button>
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  id="save-draft-btn"
+                  class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-colors min-h-[42px]"
+                >
+                  Save Draft
+                </button>
+                <button
+                  type="button"
+                  id="approve-btn"
+                  class="px-4 py-2.5 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors min-h-[42px]"
+                >
+                  Approve &amp; Complete
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: CUSTOMER ENQUIRY SUBMISSION FORM -->
+    <section id="panel-submit" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="lg:col-span-8 bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Submit a Customer Enquiry</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Complete the form below. New submissions appear immediately in the Dashboard list.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="fill-sample-btn"
+            class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
+          >
+            Fill Sample Data
+          </button>
+        </div>
+
+        <form id="intake-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="f-name" class="block text-sm font-semibold text-slate-800">Full Name *</label>
+              <span id="f-name-hint" class="block text-sm text-slate-500">2–100 characters</span>
+              <input id="f-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" aria-describedby="f-name-hint" data-error="f-name-err" class="w-full px-3.5 py-2.5 text-base rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[48px]" />
+              <div id="f-name-err" class="error-msg text-sm text-red-600 font-medium">Enter your full name (at least 2 characters).</div>
+            </div>
+
+            <div class="space-y-1">
+              <label for="f-email" class="block text-sm font-semibold text-slate-800">Business Email *</label>
+              <span id="f-email-hint" class="block text-sm text-slate-500">Format: name@company.com</span>
+              <input id="f-email" name="email" type="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="f-email-hint" data-error="f-email-err" class="w-full px-3.5 py-2.5 text-base rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[48px]" />
+              <div id="f-email-err" class="error-msg text-sm text-red-600 font-medium">Enter a valid business email address.</div>
+            </div>
+
+            <div class="space-y-1">
+              <label for="f-company" class="block text-sm font-semibold text-slate-800">Company / Organization *</label>
+              <span id="f-company-hint" class="block text-sm text-slate-500">Company or team name</span>
+              <input id="f-company" name="company" type="text" required minlength="2" maxlength="120" autocomplete="organization" aria-describedby="f-company-hint" data-error="f-company-err" class="w-full px-3.5 py-2.5 text-base rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[48px]" />
+              <div id="f-company-err" class="error-msg text-sm text-red-600 font-medium">Enter your company or organization name.</div>
+            </div>
+
+            <div class="space-y-1">
+              <label for="f-service" class="block text-sm font-semibold text-slate-800">Required Service *</label>
+              <span id="f-service-hint" class="block text-sm text-slate-500">Select the service needed</span>
+              <select id="f-service" name="service" required aria-describedby="f-service-hint" data-error="f-service-err" class="w-full px-3.5 py-2.5 text-base rounded-lg bg-white border border-slate-300 text-slate-900 min-h-[48px]">
+                <option value="">Select a service...</option>
+                <option value="Website Design & Build">Website Design &amp; Build</option>
+                <option value="AI Chatbot & Assistant">AI Chatbot &amp; Assistant</option>
+                <option value="CRM & Pipeline Setup">CRM &amp; Pipeline Setup</option>
+                <option value="Workflow Automation">Workflow Automation</option>
+                <option value="Custom Web Application">Custom Web Application</option>
+                <option value="Cloud & Security Audit">Cloud &amp; Security Audit</option>
+              </select>
+              <div id="f-service-err" class="error-msg text-sm text-red-600 font-medium">Choose a required service.</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="f-message" class="block text-sm font-semibold text-slate-800">Enquiry Details *</label>
+            <span id="f-message-hint" class="block text-sm text-slate-500">Minimum 15 characters describing your requirements</span>
+            <textarea id="f-message" name="message" rows="4" required minlength="15" maxlength="2000" aria-describedby="f-message-hint" data-error="f-message-err" class="w-full p-3.5 text-base rounded-lg bg-white border border-slate-300 text-slate-900"></textarea>
+            <div id="f-message-err" class="error-msg text-sm text-red-600 font-medium">Please enter at least 15 characters.</div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="submit" class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors min-h-[46px]">
+              Submit Enquiry
+            </button>
+            <button type="reset" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition-colors min-h-[46px]">
+              Clear Form
+            </button>
+          </div>
+        </form>
+
+        <div id="intake-success" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-300 space-y-2.5" tabindex="-1">
+          <div class="text-base font-bold text-emerald-800">Enquiry Submitted</div>
+          <p id="intake-success-text" class="text-sm text-slate-800"></p>
+          <button type="button" id="jump-admin-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors">
+            Open in Dashboard
+          </button>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-4">
+        <h3 class="text-base font-bold text-slate-900">Submission &amp; Security Standards</h3>
+        <ul class="text-sm text-slate-600 space-y-2.5 list-disc pl-5">
+          <li>Fields are checked in this browser, then saved to a mock database in localStorage. No server and no API key.</li>
+          <li>Validation errors appear only after interacting with a field (`:user-invalid`).</li>
+          <li>Use synthetic sample customer details only—never real passwords or keys.</li>
+        </ul>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Native Modal Dialog for Enquiry History -->
+  <dialog id="audit-dialog" closedby="any" aria-labelledby="audit-title" class="bg-white text-slate-900 border border-slate-300 rounded-xl p-0 w-[min(540px,calc(100vw-2rem))] shadow-xl">
+    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <span id="audit-ref" class="text-sm font-bold text-red-600">ENQ</span>
+        <h1 id="audit-title" class="text-lg font-bold text-slate-900">Enquiry History</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white hover:bg-slate-100 border border-slate-300">Close</button>
+      </form>
+    </div>
+    <div id="audit-list" class="p-5 space-y-2.5 max-h-[60vh] overflow-auto text-sm"></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white shadow-lg"></div>
+
+  <script>
+    const enquiriesSeed = [
+      { id: 1, ref: 'ENQ-2026-101', name: 'John Smith', email: 'john.smith@northstar.example', company: 'Northstar Retail Ltd', service: 'Website Design & Build', priority: 'High', date: 'Dec 30, 17:40', status: 'Pending', message: 'We are rebranding our B2B wholesale portal and need an accessible marketing site with an integrated quote calculator by Q2.', draft: '', tone: 'executive', logs: ['Enquiry Received — Dec 30, 17:40'] },
+      { id: 2, ref: 'ENQ-2026-102', name: 'Sarah Jones', email: 'sarah.jones@brightcare.example', company: 'BrightCare Clinics', service: 'AI Chatbot & Assistant', priority: 'High', date: 'Dec 30, 14:20', status: 'Completed', message: 'Looking to deploy an appointment triage assistant on our patient portal that answers insurance FAQs and hands off complex queries to staff.', draft: 'Dear Sarah,\n\nThank you for reaching out regarding an AI Chatbot & Assistant for BrightCare Clinics. Confirmed for our kickoff call this Thursday at 10:00 AM.\n\nBest regards,\nWhatsOn Client Solutions', tone: 'executive', logs: ['Reply Approved & Marked Completed — Dec 30, 16:05', 'AI Draft Generated — Dec 30, 15:10', 'Enquiry Received — Dec 30, 14:20'] },
+      { id: 3, ref: 'ENQ-2026-103', name: 'David Brown', email: 'd.brown@apexlogistics.example', company: 'Apex Logistics Group', service: 'CRM & Pipeline Setup', priority: 'High', date: 'Dec 30, 12:15', status: 'Pending', message: 'Our regional sales reps currently track leads in spreadsheets. We need a unified CRM pipeline with automated follow-up reminders.', draft: '', tone: 'executive', logs: ['Enquiry Received — Dec 30, 12:15'] },
+      { id: 4, ref: 'ENQ-2026-104', name: 'Elena Vance', email: 'elena@veridian.example', company: 'Veridian Architecture', service: 'Workflow Automation', priority: 'Normal', date: 'Dec 30, 09:05', status: 'In Progress', message: 'Can you automate client onboarding from signed proposal to workspace creation and invoice scheduling?', draft: 'Hi Elena,\n\nThanks for contacting WhatsOn about Workflow Automation for Veridian Architecture. We are preparing a 2-week implementation plan for your onboarding pipeline.\n\nWarm regards,\nWhatsOn Client Solutions', tone: 'executive', logs: ['AI Draft Generated — Dec 30, 10:30', 'Enquiry Received — Dec 30, 09:05'] },
+      { id: 5, ref: 'ENQ-2026-105', name: 'Marcus Chen', email: 'mchen@kestrel.example', company: 'Kestrel Advisory', service: 'Cloud & Security Audit', priority: 'High', date: 'Dec 29, 18:30', status: 'In Progress', message: 'Ahead of our annual vendor review, we need an assessment of our web application security headers, secret management, and access controls.', draft: '', tone: 'technical', logs: ['Moved to In Progress — Dec 30, 08:15', 'Enquiry Received — Dec 29, 18:30'] },
+      { id: 6, ref: 'ENQ-2026-106', name: 'Priya Nair', email: 'priya@lumina-ed.example', company: 'Lumina Learning', service: 'Custom Web Application', priority: 'Normal', date: 'Dec 29, 16:10', status: 'Pending', message: 'We want to build an interactive cohort analytics portal for university partners with CSV exports and role-scoped views.', draft: '', tone: 'executive', logs: ['Enquiry Received — Dec 29, 16:10'] },
+      { id: 7, ref: 'ENQ-2026-107', name: 'Tomasz Kowalski', email: 'tomasz@nordicgrid.example', company: 'NordicGrid Energy', service: 'AI Chatbot & Assistant', priority: 'Normal', date: 'Dec 29, 11:45', status: 'Completed', message: 'Interested in a multilingual internal knowledge assistant for field engineers accessing maintenance manuals on tablets.', draft: 'Hello Tomasz,\n\nOur engineering team has shared the tablet-ready retrieval architecture brief and pilot timeline.\n\nBest regards,\nWhatsOn Solutions Architecture', tone: 'technical', logs: ['Reply Approved & Marked Completed', 'Enquiry Received'] },
+      { id: 8, ref: 'ENQ-2026-108', name: 'Hannah Al-Mansoor', email: 'hannah@crescent.example', company: 'Crescent Hotels', service: 'Website Design & Build', priority: 'Normal', date: 'Dec 28, 15:50', status: 'Completed', message: 'Launching three boutique properties this autumn and need a unified booking showcase with multi-currency pricing.', draft: 'Dear Hannah,\n\nProposal and milestone breakdown delivered via email.\n\nBest regards,\nWhatsOn Client Solutions', tone: 'executive', logs: ['Reply Approved & Marked Completed', 'Enquiry Received'] },
+      { id: 9, ref: 'ENQ-2026-109', name: 'Lucas Ferreira', email: 'lucas@solaris.example', company: 'Solaris Renewables', service: 'CRM & Pipeline Setup', priority: 'Normal', date: 'Dec 28, 11:20', status: 'In Progress', message: 'Need to connect our residential survey web form directly to CRM stages and trigger automated site-visit scheduling.', draft: '', tone: 'concise', logs: ['Enquiry Received — Dec 28, 11:20'] },
+      { id: 10, ref: 'ENQ-2026-110', name: 'Claire Dubois', email: 'claire@atelierbleu.example', company: 'Atelier Bleu Paris', service: 'Website Design & Build', priority: 'Normal', date: 'Dec 27, 17:00', status: 'Pending', message: 'Seeking an editorial lookbook storefront with fast image loading and subtle scroll transitions for our seasonal collection.', draft: '', tone: 'executive', logs: ['Enquiry Received — Dec 27, 17:00'] },
+      { id: 11, ref: 'ENQ-2026-111', name: 'Noah Lindqvist', email: 'noah@fjordlabs.example', company: 'FjordLabs Biotech', service: 'Workflow Automation', priority: 'High', date: 'Dec 27, 09:30', status: 'Completed', message: 'We receive 200+ lab compliance enquiries weekly and need automated categorization, priority tagging, and draft responses.', draft: 'Hi Noah,\n\nDemo environment credentials and SLA metrics have been shared with your operations lead.\n\nBest regards,\nWhatsOn Client Solutions', tone: 'concise', logs: ['Reply Approved & Marked Completed', 'Enquiry Received'] },
+      { id: 12, ref: 'ENQ-2026-112', name: 'Amara Okafor', email: 'amara@harborpay.example', company: 'Harbor Pay', service: 'Custom Web Application', priority: 'Normal', date: 'Dec 26, 14:15', status: 'Completed', message: 'Looking for an enterprise merchant onboarding dashboard with document checklist tracking and live verification status.', draft: 'Dear Amara,\n\nStatement of work approved and discovery scheduled.\n\nBest regards,\nWhatsOn Client Solutions', tone: 'executive', logs: ['Reply Approved & Marked Completed', 'Enquiry Received'] },
+    ];
+
+    const MOCK_DB_KEY = 'whatson_mock_enquiries_v1';
+
+    function loadEnquiries() {
+      try {
+        const raw = localStorage.getItem(MOCK_DB_KEY);
+        if (!raw) return structuredClone(enquiriesSeed);
+        const parsed = JSON.parse(raw);
+        const ok = Array.isArray(parsed) && parsed.length && parsed.every((e) => e && Number.isFinite(Number(e.id)) && e.ref && e.name && e.status);
+        if (!ok) return structuredClone(enquiriesSeed);
+        return parsed.map((e) => ({
+          ...e,
+          id: Number(e.id),
+          draft: e.draft || '',
+          tone: e.tone || 'executive',
+          logs: Array.isArray(e.logs) ? e.logs : [],
+        }));
+      } catch {
+        return structuredClone(enquiriesSeed);
+      }
+    }
+
+    const enquiries = loadEnquiries();
+    let selectedId = enquiries[0]?.id ?? 1;
+    let statusFilter = 'All';
+    let serviceFilter = 'All';
+    let searchQuery = '';
+
+    const $ = (id) => document.getElementById(id);
+
+    let toastTimer;
+    function notify(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(MOCK_DB_KEY, JSON.stringify(enquiries));
+        return true;
+      } catch {
+        notify('Mock database unavailable. This change stays on the page only.');
+        return false;
+      }
+    }
+
+    function stampNow() {
+      const d = new Date();
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${months[d.getMonth()]} ${d.getDate()}, ${hh}:${mm}`;
+    }
+
+    function nextId() {
+      return enquiries.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+    }
+
+    function nextRef() {
+      const max = enquiries.reduce((m, item) => {
+        const n = Number(String(item.ref || '').split('-').pop());
+        return Number.isFinite(n) ? Math.max(m, n) : m;
+      }, 100);
+      return `ENQ-2026-${max + 1}`;
+    }
+
+    function statusBadgeClasses(status) {
+      if (status === 'Completed') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (status === 'In Progress') return 'bg-slate-100 text-slate-800 border-slate-300';
+      return 'bg-amber-50 text-amber-800 border-amber-200';
+    }
+
+    function priorityBadgeClasses(priority) {
+      return priority === 'High'
+        ? 'bg-red-50 text-red-700 border-red-200'
+        : 'bg-slate-100 text-slate-600 border-slate-200';
+    }
+
+    function renderKpis() {
+      const total = enquiries.length;
+      const pending = enquiries.filter((e) => e.status === 'Pending').length;
+      const progress = enquiries.filter((e) => e.status === 'In Progress').length;
+      const completed = enquiries.filter((e) => e.status === 'Completed').length;
+      const aiCount = enquiries.filter((e) => e.draft.trim().length > 0).length;
+
+      $('kpi-total').textContent = total;
+      $('kpi-pending').textContent = pending;
+      $('kpi-progress').textContent = progress;
+      $('kpi-completed').textContent = completed;
+      $('kpi-ai-meta').textContent = `${aiCount} drafted`;
+    }
+
+    function filteredEnquiries() {
+      const q = searchQuery.trim().toLowerCase();
+      return enquiries.filter((e) => {
+        if (statusFilter !== 'All' && e.status !== statusFilter) return false;
+        if (serviceFilter !== 'All' && e.service !== serviceFilter) return false;
+        if (!q) return true;
+        return [e.name, e.company, e.email, e.service, e.ref, e.message].some((v) =>
+          v.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderList() {
+      const list = filteredEnquiries();
+      const container = $('enquiry-list');
+      const scroll = container.scrollTop;
+      container.replaceChildren();
+      $('empty-msg').classList.toggle('hidden', list.length > 0);
+
+      list.forEach((item) => {
+        const isSelected = item.id === selectedId;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.setAttribute('role', 'listitem');
+        row.className = `w-full text-left px-5 py-4 transition-colors border-l-4 block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-600 ${
+          isSelected
+            ? 'bg-red-50/60 border-l-red-600'
+            : 'bg-white hover:bg-slate-50 border-l-transparent'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="text-base font-bold text-slate-900 truncate">${escapeHtml(item.name)}</div>
+              <div class="text-sm font-medium text-slate-600 mt-0.5">${escapeHtml(item.company)}</div>
+            </div>
+            <div class="shrink-0 text-right space-y-1">
+              <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold border ${statusBadgeClasses(item.status)}">
+                ${escapeHtml(item.status)}
+              </span>
+              <div class="text-xs font-medium text-slate-500">${escapeHtml(item.date)}</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-700 mt-2.5 line-clamp-2 leading-relaxed">
+            ${escapeHtml(item.message)}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded border ${priorityBadgeClasses(item.priority)}">
+              ${escapeHtml(item.priority)} Priority
+            </span>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">
+              ${escapeHtml(item.service)}
+            </span>
+            ${
+              item.draft.trim()
+                ? `<span class="text-xs font-semibold text-red-700">${item.status === 'Completed' ? 'Reply approved' : 'AI draft ready'}</span>`
+                : ''
+            }
+          </div>
+        `;
+
+        row.addEventListener('click', () => {
+          if (item.id !== selectedId) flushDraft();
+          selectedId = item.id;
+          renderList();
+          renderStudio();
+        });
+        container.append(row);
+      });
+      container.scrollTop = scroll;
+    }
+
+    function flushDraft() {
+      const item = enquiries.find((e) => e.id === selectedId);
+      if (!item || !$('draft-textarea')) return;
+      item.draft = $('draft-textarea').value;
+      item.tone = $('tone-select').value || item.tone;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStudio() {
+      const item = enquiries.find((e) => e.id === selectedId) || enquiries[0];
+      if (!item) return;
+      selectedId = item.id;
+
+      $('studio-ref').textContent = item.ref;
+      $('studio-name').textContent = item.name;
+      $('studio-company').textContent = `${item.company} • ${item.email}`;
+      $('studio-meta').textContent = `${item.service} • ${item.priority} Priority • ${item.date}`;
+      $('studio-status').value = item.status;
+      $('studio-message').textContent = item.message;
+      $('tone-select').value = item.tone || 'executive';
+      $('draft-textarea').value = item.draft || '';
+      $('engine-tag').textContent = item.draft ? `Draft saved (${item.tone})` : 'Ready to draft';
+    }
+
+    function switchTab(tab) {
+      $('panel-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+      $('panel-submit').classList.toggle('hidden', tab !== 'submit');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-4 py-2 rounded-md text-sm font-semibold transition-colors ${
+          active
+            ? 'bg-red-600 text-white'
+            : 'text-slate-700 hover:text-slate-900'
+        }`;
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('q').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+    $('search-form').addEventListener('submit', (e) => e.preventDefault());
+    $('status-filter').addEventListener('change', (e) => {
+      statusFilter = e.target.value;
+      renderList();
+    });
+    $('service-filter').addEventListener('change', (e) => {
+      serviceFilter = e.target.value;
+      renderList();
+    });
+
+    $('studio-status').addEventListener('change', (e) => {
+      flushDraft();
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+      const prev = item.status;
+      item.status = e.target.value;
+      if (prev !== item.status) item.logs.unshift(`Status updated: ${prev} → ${item.status} — ${stampNow()}`);
+      persist();
+      renderKpis();
+      renderList();
+      notify(`Updated ${item.ref} to ${item.status}`);
+    });
+
+    $('generate-btn').addEventListener('click', () => {
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+
+      const tone = $('tone-select').value;
+      const first = item.name.split(/\s+/)[0];
+      const guidance = $('guidance-input').value.trim();
+      const extra = guidance ? `\n\nKey note included: ${guidance}.` : '';
+
+      let draft = '';
+      if (tone === 'concise') {
+        draft = `Hi ${first},\n\nThanks for contacting WhatsOn (${item.ref}) regarding ${item.service} for ${item.company}. We reviewed your requirements and can share a clear sprint plan this week.${extra}\n\nAre you available Thursday at 10:00 AM for a 20-minute scoping call?\n\nBest regards,\nWhatsOn Solutions Team`;
+      } else if (tone === 'technical') {
+        draft = `Hello ${first},\n\nThank you for submitting ${item.ref} for ${item.service} at ${item.company}. Our engineering approach prioritizes clean data architecture, accessible responsive UI, and strict security controls.${extra}\n\nPlease share two convenient times for a technical discovery session.\n\nRegards,\nWhatsOn Solutions Architecture`;
+      } else {
+        draft = `Dear ${first},\n\nThank you for reaching out to WhatsOn about ${item.service} for ${item.company} (Ref: ${item.ref}). We reviewed your enquiry carefully and would be glad to walk through next steps from discovery to launch.${extra}\n\nWould Thursday morning suit you for a 25-minute consultation?\n\nWarm regards,\nWhatsOn Client Solutions`;
+      }
+
+      if (item.status === 'Pending') item.status = 'In Progress';
+      item.tone = tone;
+      item.draft = draft;
+      item.logs.unshift(`Mock reply drafted (${tone} tone) — ${stampNow()}`);
+
+      $('draft-textarea').value = draft;
+      $('studio-status').value = item.status;
+      $('engine-tag').textContent = `Mock draft ready (${tone})`;
+      persist();
+      renderKpis();
+      renderList();
+      notify(`Mock reply drafted for ${item.ref}`);
+    });
+
+    $('save-draft-btn').addEventListener('click', () => {
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+      item.draft = $('draft-textarea').value;
+      item.tone = $('tone-select').value || item.tone;
+      item.logs.unshift(`Edited draft saved — ${stampNow()}`);
+      persist();
+      $('engine-tag').textContent = item.draft.trim() ? `Draft saved (${item.tone})` : 'Ready to draft';
+      renderKpis();
+      renderList();
+      notify('Draft saved in the mock database.');
+    });
+
+    $('approve-btn').addEventListener('click', () => {
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+      if ($('draft-textarea').value.trim().length < 10) {
+        notify('Generate or write a reply before approving.');
+        $('draft-textarea').focus();
+        return;
+      }
+      item.draft = $('draft-textarea').value;
+      item.tone = $('tone-select').value || item.tone;
+      item.status = 'Completed';
+      item.logs.unshift(`Response approved & marked Completed — ${stampNow()}`);
+      persist();
+      renderKpis();
+      renderList();
+      renderStudio();
+      notify(`${item.ref} approved and marked Completed. Mock only — no email was sent.`);
+    });
+
+    $('copy-btn').addEventListener('click', async () => {
+      const text = $('draft-textarea').value.trim();
+      if (!text) return notify('No reply text to copy yet.');
+      try {
+        await navigator.clipboard.writeText(text);
+        notify('Copied reply to clipboard.');
+      } catch {
+        notify('Could not copy. Select the reply and copy it manually.');
+      }
+    });
+
+    $('open-audit-btn').addEventListener('click', () => {
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+      $('audit-ref').textContent = item.ref;
+      $('audit-title').textContent = `${item.name} — ${item.company}`;
+      const list = $('audit-list');
+      list.replaceChildren();
+      item.logs.forEach((entry) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700';
+        div.textContent = entry;
+        list.append(div);
+      });
+      $('audit-dialog').showModal();
+    });
+
+    $('fill-sample-btn').addEventListener('click', () => {
+      $('f-name').value = 'Maya Lin';
+      $('f-email').value = 'maya.lin@auroratech.example';
+      $('f-company').value = 'Aurora Tech Solutions';
+      $('f-service').value = 'AI Chatbot & Assistant';
+      $('f-message').value = 'We want an AI-assisted customer enquiry portal with automated triage, searchable dashboard, and human-reviewed response drafts.';
+      clearIntakeErrors();
+      $('intake-success').classList.add('hidden');
+      notify('Sample customer details filled.');
+    });
+
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const intakeForm = $('intake-form');
+    const intakeControls = Array.from(intakeForm.querySelectorAll('[data-error]'));
+
+    function validateIntakeControl(el) {
+      const trimmed = el.value.trim();
+      if (el.hasAttribute('required') && el.value.length > 0 && trimmed.length === 0) {
+        el.setCustomValidity('This field cannot contain only spaces.');
+        return;
+      }
+      if (el.type === 'email') {
+        if (trimmed && !EMAIL_PATTERN.test(trimmed)) {
+          el.setCustomValidity('Enter a valid business email address.');
+          return;
+        }
+      } else if (el.tagName !== 'SELECT' && el.hasAttribute('minlength')) {
+        const min = Number(el.getAttribute('minlength'));
+        if (trimmed.length > 0 && trimmed.length < min) {
+          el.setCustomValidity(`Please enter at least ${min} non-space characters.`);
+          return;
+        }
+      }
+      el.setCustomValidity('');
+    }
+
+    function markIntakeControl(el, show) {
+      validateIntakeControl(el);
+      const invalid = show && !el.validity.valid;
+      el.classList.toggle('user-invalid-fallback', invalid);
+      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      const errorId = el.dataset.error;
+      const described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (invalid && errorId) described.push(errorId);
+      if (described.length) el.setAttribute('aria-describedby', described.join(' '));
+      else el.removeAttribute('aria-describedby');
+      const errorEl = errorId ? document.getElementById(errorId) : null;
+      if (errorEl) {
+        if (!errorEl.dataset.default) errorEl.dataset.default = errorEl.textContent;
+        errorEl.textContent = invalid && el.validity.customError ? el.validationMessage : errorEl.dataset.default;
+      }
+    }
+
+    function clearIntakeErrors() {
+      intakeControls.forEach((el) => {
+        el.setCustomValidity('');
+        el.classList.remove('user-invalid-fallback');
+        el.setAttribute('aria-invalid', 'false');
+        const errorId = el.dataset.error;
+        const described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (described.length) el.setAttribute('aria-describedby', described.join(' '));
+      });
+    }
+
+    intakeForm.addEventListener('input', (event) => {
+      const el = event.target;
+      if (!el.dataset || !el.dataset.error) return;
+      $('intake-success').classList.add('hidden');
+      if (el.classList.contains('user-invalid-fallback')) markIntakeControl(el, true);
+    });
+
+    intakeForm.addEventListener('blur', (event) => {
+      const el = event.target;
+      if (!el.dataset || !el.dataset.error) return;
+      if (el.value.trim()) markIntakeControl(el, true);
+    }, true);
+
+    intakeForm.addEventListener('reset', () => {
+      setTimeout(() => {
+        clearIntakeErrors();
+        $('intake-success').classList.add('hidden');
+      }, 0);
+    });
+
+    intakeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      let firstInvalid = null;
+      intakeControls.forEach((el) => {
+        markIntakeControl(el, true);
+        if (!el.validity.valid && !firstInvalid) firstInvalid = el;
+      });
+      if (firstInvalid) {
+        $('intake-success').classList.add('hidden');
+        firstInvalid.focus();
+        return;
+      }
+      const fd = new FormData(form);
+      const id = nextId();
+      const ref = nextRef();
+      const when = stampNow();
+      enquiries.unshift({
+        id,
+        ref,
+        name: String(fd.get('name')).trim(),
+        email: String(fd.get('email')).trim(),
+        company: String(fd.get('company')).trim(),
+        service: String(fd.get('service')),
+        priority: 'High',
+        date: when,
+        status: 'Pending',
+        message: String(fd.get('message')).trim(),
+        draft: '',
+        tone: 'executive',
+        logs: [`Enquiry Received — ${when}`],
+      });
+      if (!persist()) {
+        enquiries.shift();
+        return;
+      }
+      selectedId = id;
+      form.reset();
+      clearIntakeErrors();
+      $('intake-success-text').textContent = `Saved ${ref} for ${enquiries[0].company} in the mock database (this browser only).`;
+      $('intake-success').classList.remove('hidden');
+      $('intake-success').focus();
+      renderKpis();
+      renderList();
+      renderStudio();
+      notify(`Submitted ${ref}`);
+    });
+
+    $('draft-textarea').addEventListener('input', () => {
+      const item = enquiries.find((x) => x.id === selectedId);
+      if (!item) return;
+      item.draft = $('draft-textarea').value;
+      persist();
+    });
+
+    $('jump-admin-btn').addEventListener('click', () => switchTab('dashboard'));
+
+    // Scoped Subtle Snow + Mouse Slide strictly inside #company-hero-box
+    (function initHeaderSnow() {
+      const box = $('company-hero-box');
+      const canvas = $('hero-snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let animId = null;
+      let snowActive = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pointer = { x: 0.5, y: 0.5, active: false, vx: 0 };
+
+      const FLAKES = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.6 + Math.random() * 2.4,
+        speed: 0.35 + Math.random() * 0.5,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.012 + Math.random() * 0.015,
+      }));
+
+      function resize() {
+        const rect = box.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.max(1, width * dpr);
+        canvas.height = Math.max(1, height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      box.addEventListener('pointermove', (e) => {
+        const rect = box.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
+        pointer.vx = (nx - pointer.x) * 0.4;
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.active = true;
+      });
+
+      box.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        pointer.vx = 0;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        if (!snowActive) return;
+
+        for (const f of FLAKES) {
+          f.y += (f.speed / Math.max(height, 120)) * 0.75;
+          f.sway += f.swaySpeed;
+
+          let pullX = Math.sin(f.sway) * 0.0005 + pointer.vx * 0.06;
+          if (pointer.active) {
+            const dx = pointer.x - f.x;
+            const dy = pointer.y - f.y;
+            if (Math.hypot(dx, dy) < 0.3) {
+              pullX += dx * 0.012;
+              f.y += dy * 0.006;
+            }
+          }
+          f.x += pullX;
+
+          if (f.y > 1.05) { f.y = -0.05; f.x = Math.random(); }
+          if (f.x > 1.03) f.x = -0.02;
+          if (f.x < -0.03) f.x = 1.02;
+
+          ctx.beginPath();
+          ctx.arc(f.x * width, f.y * height, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.42)';
+          ctx.fill();
+        }
+        pointer.vx *= 0.9;
+        animId = requestAnimationFrame(draw);
+      }
+
+      function updateLabel() {
+        $('snow-toggle-label').textContent = snowActive ? 'Pause snow' : 'Play snow';
+      }
+
+      $('snow-toggle-btn').addEventListener('click', () => {
+        snowActive = !snowActive;
+        updateLabel();
+        if (snowActive) {
+          cancelAnimationFrame(animId);
+          draw();
+        } else {
+          cancelAnimationFrame(animId);
+          ctx.clearRect(0, 0, width, height);
+        }
+      });
+
+      const ro = new ResizeObserver(resize);
+      ro.observe(box);
+      resize();
+      updateLabel();
+      if (snowActive) draw();
+    })();
+
+    renderKpis();
+    renderList();
+    renderStudio();
+  </script>
+</body>
+</html>

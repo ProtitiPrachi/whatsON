@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+# Original unedited HTML artifact drafts (kept locally, not deployed)
+whatson-ai-automation-landing-page3.html
+whatson-enquiry-studio1.html
+
+# Employer assessment brief PDFs (private, do not publish)
+WhatsOn_Task_01.pdf
+WhatsOn_Task_02.pdf
